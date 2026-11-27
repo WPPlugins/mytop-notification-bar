@@ -46,7 +46,7 @@ class Settings {
 
 		update_option( 'mytop_bar_settings', $this->sanitize( $input ) );
 
-		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'mytop-notification-bar' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Your Settings saved successfully', 'mytop-notification-bar' ) ) );
 	}
 
 	/**

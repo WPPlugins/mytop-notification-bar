@@ -33,9 +33,21 @@
 		var hoursEl   = target.querySelector( '.mytop-bar-hours' );
 		var minutesEl = target.querySelector( '.mytop-bar-minutes' );
 		var secondsEl = target.querySelector( '.mytop-bar-seconds' );
+		var interval  = null;
+		var finished  = false;
 
 		function pad( number ) {
 			return ( number < 10 ) ? '0' + number : String( number );
+		}
+
+		// Stops the timer, also for a countdown that is over before it starts.
+		function stop() {
+			finished = true;
+
+			if ( interval ) {
+				window.clearInterval( interval );
+				interval = null;
+			}
 		}
 
 		function tick() {
@@ -54,16 +66,15 @@
 					} else {
 						closeBar( false, false );
 					}
-				} else {
+				} else if ( daysEl && hoursEl && minutesEl && secondsEl ) {
 					daysEl.textContent    = '00';
 					hoursEl.textContent   = '00';
 					minutesEl.textContent = '00';
 					secondsEl.textContent = '00';
 				}
 
-				if ( interval ) {
-					window.clearInterval( interval );
-				}
+				stop();
+
 				return;
 			}
 
@@ -75,9 +86,10 @@
 
 		tick();
 
-		var interval = null;
-
-		interval = window.setInterval( tick, 1000 );
+		// Skip the timer when the countdown was already over.
+		if ( ! finished ) {
+			interval = window.setInterval( tick, 1000 );
+		}
 	}
 
 	// Inline bars belong to the content, so the fixed bar is the only one that
@@ -125,6 +137,25 @@
 		return '';
 	}
 
+	// Used to tell which announcement was closed by the visitor.
+	var dismissKey = bar.getAttribute( 'data-dismiss-key' ) || '';
+
+	// A stored cookie only hides the bar if it belongs to this announcement.
+	function isDismissed() {
+		var stored = getCookie( 'mytop_bar_dismissed' );
+
+		if ( ! stored ) {
+			return false;
+		}
+
+		// Older markup has no key, so fall back to the plain flag.
+		if ( ! dismissKey ) {
+			return true;
+		}
+
+		return stored === dismissKey;
+	}
+
 	/**
 	 * Remember the dismissal for the chosen number of days, or permanently.
 	 */
@@ -137,7 +168,7 @@
 		}
 
 		expiry.setTime( expiry.getTime() + days * 24 * 60 * 60 * 1000 );
-		document.cookie = 'mytop_bar_dismissed=1; expires=' + expiry.toUTCString() + '; path=/; SameSite=Lax' + cookieFlags();
+		document.cookie = 'mytop_bar_dismissed=' + encodeURIComponent( dismissKey || '1' ) + '; expires=' + expiry.toUTCString() + '; path=/; SameSite=Lax' + cookieFlags();
 	}
 
 	var closeButton   = bar.querySelector( '.mytop-bar-close' );
@@ -237,7 +268,7 @@
 	}
 
 	// Only honour a previous dismissal while dismissal is actually enabled.
-	if ( isDismissible && getCookie( 'mytop_bar_dismissed' ) ) {
+	if ( isDismissible && isDismissed() ) {
 		if ( isReopen ) {
 			// With a reopen button enabled, persist the affordance so the
 			// visitor can bring the bar back after a reload.

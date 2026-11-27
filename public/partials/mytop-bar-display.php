@@ -55,7 +55,7 @@ if ( ! $mytop_inline ) {
 		$mytop_bar_attrs .= ' data-animation="' . esc_attr( $mytop_settings['bar_animation'] ) . '"';
 	}
 
-	$mytop_bar_attrs .= ' data-dismiss="' . esc_attr( $mytop_settings['dismiss_type'] ) . '" data-dismiss-days="' . esc_attr( absint( $mytop_settings['dismiss_days'] ) ) . '"';
+	$mytop_bar_attrs .= ' data-dismiss="' . esc_attr( $mytop_settings['dismiss_type'] ) . '" data-dismiss-days="' . esc_attr( absint( $mytop_settings['dismiss_days'] ) ) . '" data-dismiss-key="' . esc_attr( mytop_bar_dismiss_key( $mytop_settings ) ) . '"';
 
 	if ( $mytop_settings['display_on_scroll'] ) {
 		$mytop_bar_attrs .= ' data-scroll="1" data-scroll-offset="' . esc_attr( absint( $mytop_settings['display_scroll_offset'] ) ) . '"';

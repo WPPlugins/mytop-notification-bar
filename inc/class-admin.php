@@ -180,6 +180,7 @@ class Admin {
 				'nonce'         => wp_create_nonce( 'mytop_settings_nonce' ),
 				'saving'        => __( 'Saving…', 'mytop-notification-bar' ),
 				'error'         => __( 'Settings could not be saved.', 'mytop-notification-bar' ),
+				'saved'         => __( 'Your Settings saved successfully', 'mytop-notification-bar' ),
 				'reviewThanks'  => __( 'Thank you! We really appreciate it.', 'mytop-notification-bar' ),
 				'designPresets' => mytop_bar_design_presets(),
 			)

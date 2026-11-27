@@ -1,19 +1,18 @@
 === MyTop Notification Bar ===
 Contributors: jumedeenkhan
 Donate link: https://buymeacoffee.com/jumedeenkhan
-Tags: notification bar, announcement bar, top bar, sticky bar, countdown timer
+Tags: notification, notification bar, announcement bar, top bar, countdown timer
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Create a customizable notification bar, announcement bar, or sticky bar with a call to action and countdown timer.
+Add a notification bar at the top of your website to display announcement, sticky notice, and countdown timer.
 
 == Description ==
-
-MyTop Notification Bar is a lightweight WordPress plugin for displaying announcements, offers, notices, and countdown timers at the top or bottom of your website.
+MyTop Notification Bar is a best WordPress notification bar plugin for displaying announcements, offers, notices, and countdown timers at the top of your website.
 
 Create and customize your notification bar directly from the WordPress dashboard and control where, when, and to whom it appears. No coding is required.
 
@@ -38,7 +37,7 @@ Create and customize your notification bar directly from the WordPress dashboard
 
 = What Can You Create with MyTop Bar? =
 
-MyTop Notification Bar is ideal for displaying important messages, promoting offers, boosting conversions, and keeping your visitors informed.
+My Top Notification Bar is ideal for displaying important messages, promoting offers, boosting conversions, and keeping your visitors informed.
 
 * Website announcements and important notices.
 * Promotional banners and discount offers.
@@ -129,6 +128,16 @@ By default, your settings are retained. Enable "Delete data on uninstall" in the
 
 == Changelog ==
 
+= 1.0.1 =
+
+* Settings saved notice behavior improved.
+* Green check for success, red icon and color for errors.
+* Settings screen colors now come from --mytop-bar-* tokens.
+* Fixed settings notice colors in dark mode.
+* Dark mode now covers the settings page background.
+* Dismissals now follow the announcement, so a new message shows again.
+* Fixed countdown timer that kept running after it ended.
+
 = 1.0.0 =
 
 * Initial release.
@@ -146,6 +155,10 @@ By default, your settings are retained. Enable "Delete data on uninstall" in the
 * Added `[mytop_bar]` shortcode and Notification Bar block.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+
+Settings saved notice is clearer, and dismissals now follow the announcement.
 
 = 1.0.0 =
 

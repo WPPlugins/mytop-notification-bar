@@ -1,39 +1,49 @@
 /*
- * Settings screen. Every colour comes from the tokens in :root.
+ * Settings screen. Every color comes from the tokens in :root.
  */
 
 :root {
 	/* Brand gradient. */
-	--mytop-violet: #b334ef;
-	--mytop-indigo: #6630f4;
-	--mytop-blue: #1939f5;
-	--mytop-sky: #075af5;
-	--mytop-cyan: #00a4ef;
-	--mytop-grad: linear-gradient(135deg, var(--mytop-violet) 0%, var(--mytop-indigo) 28%, var(--mytop-blue) 55%, var(--mytop-sky) 78%, var(--mytop-cyan) 100%);
-	--mytop-grad-tight: linear-gradient(135deg, var(--mytop-violet) 0%, var(--mytop-blue) 55%, var(--mytop-cyan) 100%);
-	--mytop-grad-hover: linear-gradient(135deg, #9d24de 0%, #5222e5 28%, #1230de 55%, #0046dd 78%, #0091d6 100%);
+	--mytop-bar-violet: #b334ef;
+	--mytop-bar-indigo: #6630f4;
+	--mytop-bar-blue: #1939f5;
+	--mytop-bar-sky: #075af5;
+	--mytop-bar-cyan: #00a4ef;
+	--mytop-bar-grad: linear-gradient(135deg, var(--mytop-bar-violet) 0%, var(--mytop-bar-indigo) 28%, var(--mytop-bar-blue) 55%, var(--mytop-bar-sky) 78%, var(--mytop-bar-cyan) 100%);
+	--mytop-bar-grad-tight: linear-gradient(135deg, var(--mytop-bar-violet) 0%, var(--mytop-bar-blue) 55%, var(--mytop-bar-cyan) 100%);
+	--mytop-bar-grad-hover: linear-gradient(135deg, #9d24de 0%, #5222e5 28%, #1230de 55%, #0046dd 78%, #0091d6 100%);
 
 	/* Ink and neutral surfaces. */
-	--mytop-ink: #100e26;
-	--mytop-body: #4b4a63;
-	--mytop-muted: #7c7b93;
-	--mytop-surface: #ffffff;
-	--mytop-line: #e9e6f6;
-	--mytop-line-strong: #dcd6f2;
-	--mytop-soft: #f5f2fd;
-	--mytop-soft-deep: #ece7fb;
+	--mytop-bar-ink: #100e26;
+	--mytop-bar-body: #4b4a63;
+	--mytop-bar-muted: #7c7b93;
+	--mytop-bar-surface: #ffffff;
+	--mytop-bar-line: #e9e6f6;
+	--mytop-bar-line-strong: #dcd6f2;
+	--mytop-bar-soft: #f5f2fd;
+	--mytop-bar-soft-deep: #ece7fb;
 
 	/* Accent text on tinted surfaces, plus the focus ring. */
-	--mytop-deep: #4b1fbf;
-	--mytop-live: #14b86a;
-	--mytop-ring: rgba(102, 48, 244, 0.24);
+	--mytop-bar-deep: #4b1fbf;
+	--mytop-bar-live: #14b86a;
+	--mytop-bar-ring: rgba(102, 48, 244, 0.24);
+
+	/* Feedback states: the floating save toast. */
+	--mytop-bar-success: #1e9e5a;
+	--mytop-bar-success-ink: #13613b;
+	--mytop-bar-success-surface: #f2fbf6;
+	--mytop-bar-success-line: #b7e4c9;
+	--mytop-bar-error: #d63638;
+	--mytop-bar-error-ink: #8a1f24;
+	--mytop-bar-error-surface: #fdf1f1;
+	--mytop-bar-error-line: #f0c2c4;
 }
 
 .mytop-bar-settings {
 	max-width: 1320px;
 	margin: 0 0 0 -20px;
 	padding: 20px 20px 30px;
-	color: var(--mytop-body);
+	color: var(--mytop-bar-body);
 	font-size: 13px;
 }
 
@@ -202,7 +212,7 @@
 	border: 1px solid rgba(255, 255, 255, 0.9);
 	border-radius: 999px;
 	background: rgba(255, 255, 255, 0.95);
-	color: var(--mytop-indigo);
+	color: var(--mytop-bar-indigo);
 	font-size: 11px;
 	font-weight: 700;
 	letter-spacing: 0.08em;
@@ -214,7 +224,7 @@
 	width: 7px;
 	height: 7px;
 	border-radius: 50%;
-	background: var(--mytop-live);
+	background: var(--mytop-bar-live);
 	box-shadow: 0 0 0 2px rgba(20, 184, 106, 0.22);
 }
 
@@ -234,7 +244,7 @@
 	border: 1px solid rgba(255, 255, 255, 0.9);
 	border-radius: 999px;
 	background: rgba(255, 255, 255, 0.95);
-	color: var(--mytop-indigo);
+	color: var(--mytop-bar-indigo);
 	font-family: inherit;
 	font-size: 11px;
 	font-weight: 700;
@@ -281,9 +291,9 @@
 	gap: 6px;
 	margin: 0 0 24px;
 	padding: 8px 10px;
-	border: 1px solid var(--mytop-line);
+	border: 1px solid var(--mytop-bar-line);
 	border-radius: 12px;
-	background: var(--mytop-surface);
+	background: var(--mytop-bar-surface);
 }
 
 .mytop-bar-tab {
@@ -294,7 +304,7 @@
 	gap: 8px;
 	padding: 10px 14px;
 	border-radius: 12px;
-	color: var(--mytop-body);
+	color: var(--mytop-bar-body);
 	font-size: 13px;
 	font-weight: 600;
 	text-align: center;
@@ -308,14 +318,14 @@
 	height: 17px;
 	font-size: 17px;
 	line-height: 17px;
-	color: var(--mytop-indigo);
+	color: var(--mytop-bar-indigo);
 	opacity: 0.55;
 	transition: color 0.18s ease, opacity 0.18s ease;
 }
 
 .mytop-bar-tab:hover {
-	background: var(--mytop-soft);
-	color: var(--mytop-indigo);
+	background: var(--mytop-bar-soft);
+	color: var(--mytop-bar-indigo);
 }
 
 .mytop-bar-tab:hover .dashicons {
@@ -324,7 +334,7 @@
 
 .mytop-bar-tab.is-active,
 .mytop-bar-tab.is-active:hover {
-	background: var(--mytop-grad-tight);
+	background: var(--mytop-bar-grad-tight);
 	color: #ffffff;
 }
 
@@ -335,7 +345,7 @@
 
 .mytop-bar-tab:focus-visible {
 	outline: none;
-	box-shadow: 0 0 0 3px var(--mytop-ring);
+	box-shadow: 0 0 0 3px var(--mytop-bar-ring);
 }
 
 .mytop-bar-tab-panel {
@@ -369,9 +379,9 @@
 	position: relative;
 	margin-bottom: 20px;
 	padding: 30px;
-	border: 1px solid var(--mytop-line);
+	border: 1px solid var(--mytop-bar-line);
 	border-radius: 12px;
-	background: var(--mytop-surface);
+	background: var(--mytop-bar-surface);
 	overflow: hidden;
 	transition: border-color 0.22s ease;
 }
@@ -384,14 +394,14 @@
 	right: 0;
 	left: 0;
 	height: 2px;
-	background: var(--mytop-grad);
+	background: var(--mytop-bar-grad);
 	opacity: 0;
 	transition: opacity 0.25s ease;
 	pointer-events: none;
 }
 
 .mytop-bar-card:hover {
-	border-color: var(--mytop-line-strong);
+	border-color: var(--mytop-bar-line-strong);
 }
 
 .mytop-bar-card:hover::before {
@@ -425,7 +435,7 @@
 	height: 17px;
 	font-size: 17px;
 	line-height: 17px;
-	background: var(--mytop-grad-tight);
+	background: var(--mytop-bar-grad-tight);
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
@@ -435,7 +445,7 @@
 .mytop-bar-card-title {
 	grid-column: 2;
 	margin: 0;
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 	font-size: 15px;
 	font-weight: 700;
 	line-height: 1.3;
@@ -445,7 +455,7 @@
 .mytop-bar-card-desc {
 	grid-column: 2;
 	margin: 3px 0 0;
-	color: var(--mytop-muted);
+	color: var(--mytop-bar-muted);
 	font-size: 12.5px;
 	line-height: 1.5;
 }
@@ -475,7 +485,7 @@
 .mytop-bar-field-label {
 	flex: 0 0 208px;
 	padding-top: 3px;
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 	font-size: 12.5px;
 	font-weight: 600;
 	line-height: 1.45;
@@ -490,7 +500,7 @@
 .mytop-bar-field-desc {
 	max-width: 540px;
 	margin: 8px 0 0;
-	color: var(--mytop-muted);
+	color: var(--mytop-bar-muted);
 	font-size: 12px;
 	line-height: 1.55;
 }
@@ -505,7 +515,7 @@
 .mytop-bar-card-body textarea.large-text {
 	border: 1px solid #e5e0f5;
 	border-radius: 10px;
-	background-color: var(--mytop-surface);
+	background-color: var(--mytop-bar-surface);
 	color: #2f2d47;
 	font-size: 13px;
 	transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
@@ -558,9 +568,9 @@
 .mytop-bar-card-body input:focus,
 .mytop-bar-card-body select:focus,
 .mytop-bar-card-body textarea.large-text:focus {
-	border-color: var(--mytop-indigo);
-	background-color: var(--mytop-surface);
-	box-shadow: 0 0 0 4px var(--mytop-ring);
+	border-color: var(--mytop-bar-indigo);
+	background-color: var(--mytop-bar-surface);
+	box-shadow: 0 0 0 4px var(--mytop-bar-ring);
 	outline: none;
 }
 
@@ -590,7 +600,7 @@
 	border: 2px dashed #e2dbf6;
 	border-radius: 11px;
 	background: #fbfaff;
-	color: var(--mytop-muted);
+	color: var(--mytop-bar-muted);
 	font-size: 13px;
 	cursor: pointer;
 }
@@ -601,7 +611,7 @@
 	padding: 9px 18px;
 	border: 0;
 	border-radius: 8px;
-	background: var(--mytop-soft-deep);
+	background: var(--mytop-bar-soft-deep);
 	color: #3d3564;
 	font-size: 13px;
 	font-weight: 600;
@@ -613,7 +623,7 @@
 .mytop-bar-import-input::file-selector-button:hover,
 .mytop-bar-import-input::-webkit-file-upload-button:hover {
 	background: #e2d9fb;
-	color: var(--mytop-indigo);
+	color: var(--mytop-bar-indigo);
 }
 
 .mytop-bar-import-btn {
@@ -623,7 +633,7 @@
 /* Native controls follow the brand color. */
 .mytop-bar-settings input[type="checkbox"],
 .mytop-bar-settings input[type="radio"] {
-	accent-color: var(--mytop-indigo);
+	accent-color: var(--mytop-bar-indigo);
 }
 
 /* Toggle switch */
@@ -672,7 +682,7 @@
 }
 
 .mytop-bar-toggle input:checked + .mytop-bar-toggle-slider {
-	background: var(--mytop-grad-tight);
+	background: var(--mytop-bar-grad-tight);
 	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
@@ -681,7 +691,7 @@
 }
 
 .mytop-bar-toggle input:focus-visible + .mytop-bar-toggle-slider {
-	box-shadow: 0 0 0 4px var(--mytop-ring), inset 0 1px 2px rgba(24, 16, 64, 0.14);
+	box-shadow: 0 0 0 4px var(--mytop-bar-ring), inset 0 1px 2px rgba(24, 16, 64, 0.14);
 }
 
 .mytop-bar-toggle-text {
@@ -727,12 +737,12 @@
 
 .mytop-bar-radio input:checked + .mytop-bar-radio-mark {
 	border-color: transparent;
-	background: var(--mytop-grad-tight);
+	background: var(--mytop-bar-grad-tight);
 	box-shadow: inset 0 0 0 3px #ffffff;
 }
 
 .mytop-bar-radio input:focus-visible + .mytop-bar-radio-mark {
-	box-shadow: 0 0 0 4px var(--mytop-ring);
+	box-shadow: 0 0 0 4px var(--mytop-bar-ring);
 }
 
 .mytop-bar-radio-label {
@@ -747,7 +757,7 @@
 	margin: 14px 0 0 236px;
 	padding: 14px 16px;
 	border: 1px solid #ede7fc;
-	border-left: 3px solid var(--mytop-indigo);
+	border-left: 3px solid var(--mytop-bar-indigo);
 	border-radius: 12px;
 	background: #faf8ff;
 }
@@ -833,7 +843,7 @@
 	margin-top: 6px;
 	border-radius: 10px;
 	border-color: #e5e0f5;
-	background: var(--mytop-surface);
+	background: var(--mytop-bar-surface);
 }
 
 .mytop-bar-field--color .wp-picker-container {
@@ -851,7 +861,7 @@
 	height: 34px;
 	border-radius: 0 10px 10px 0;
 	border-color: #e5e0f5;
-	color: var(--mytop-indigo);
+	color: var(--mytop-bar-indigo);
 }
 
 /* Colors stay locked while a preset style is active. */
@@ -887,7 +897,7 @@
 	gap: 10px;
 	margin: 0;
 	padding: 12px;
-	border: 1px solid var(--mytop-line);
+	border: 1px solid var(--mytop-bar-line);
 	border-radius: 14px;
 	background: #ffffff;
 	cursor: pointer;
@@ -901,7 +911,7 @@
 	inset: -1px;
 	padding: 1.5px;
 	border-radius: inherit;
-	background: var(--mytop-grad);
+	background: var(--mytop-bar-grad);
 	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
 	mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
 	-webkit-mask-composite: xor;
@@ -912,7 +922,7 @@
 }
 
 .mytop-bar-theme-card:hover {
-	border-color: var(--mytop-line-strong);
+	border-color: var(--mytop-bar-line-strong);
 }
 
 .mytop-bar-theme-card.is-selected {
@@ -955,12 +965,12 @@
 }
 
 .mytop-bar-theme-card input:focus-visible ~ .mytop-bar-theme-radio {
-	box-shadow: 0 0 0 4px var(--mytop-ring);
+	box-shadow: 0 0 0 4px var(--mytop-bar-ring);
 }
 
 .mytop-bar-theme-card.is-selected .mytop-bar-theme-radio {
 	border-color: transparent;
-	background: var(--mytop-grad-tight);
+	background: var(--mytop-bar-grad-tight);
 }
 
 .mytop-bar-theme-card.is-selected .mytop-bar-theme-radio .mytop-bar-theme-check {
@@ -1034,7 +1044,7 @@
 }
 
 .mytop-bar-theme-custom-note {
-	color: var(--mytop-muted);
+	color: var(--mytop-bar-muted);
 	font-size: 8.5px;
 	font-weight: 700;
 	letter-spacing: 0.03em;
@@ -1120,7 +1130,7 @@
 	border: 1px solid #ddd3fb;
 	border-radius: 11px;
 	background: #ffffff;
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 	font-size: 13px;
 	font-weight: 600;
 	line-height: 1;
@@ -1138,12 +1148,12 @@
 .mytop-bar-settings-submit .mytop-bar-discard-button:hover {
 	border-color: #cfc3f8;
 	background: #faf8ff;
-	color: var(--mytop-indigo);
+	color: var(--mytop-bar-indigo);
 }
 
 .mytop-bar-settings-submit .mytop-bar-discard-button:focus-visible {
 	outline: none;
-	box-shadow: 0 0 0 4px var(--mytop-ring);
+	box-shadow: 0 0 0 4px var(--mytop-bar-ring);
 }
 
 /* Discard confirmation dialog. */
@@ -1193,19 +1203,19 @@ body.mytop-bar-modal-open {
 	border: 0;
 	border-radius: 9px;
 	background: transparent;
-	color: var(--mytop-muted);
+	color: var(--mytop-bar-muted);
 	cursor: pointer;
 	transition: background 0.18s ease, color 0.18s ease;
 }
 
 .mytop-bar-modal .mytop-bar-modal-close:hover {
 	background: #f4f1fd;
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 }
 
 .mytop-bar-modal .mytop-bar-modal-close:focus-visible {
 	outline: none;
-	box-shadow: 0 0 0 4px var(--mytop-ring);
+	box-shadow: 0 0 0 4px var(--mytop-bar-ring);
 }
 
 .mytop-bar-modal .mytop-bar-modal-close svg {
@@ -1217,7 +1227,7 @@ body.mytop-bar-modal-open {
 .mytop-bar-modal .mytop-bar-modal-title {
 	margin: 0 0 10px;
 	padding: 0 32px 0 0;
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 	font-size: 17px;
 	font-weight: 700;
 	line-height: 1.35;
@@ -1225,7 +1235,7 @@ body.mytop-bar-modal-open {
 
 .mytop-bar-modal .mytop-bar-modal-text {
 	margin: 0;
-	color: var(--mytop-body);
+	color: var(--mytop-bar-body);
 	font-size: 13px;
 	font-weight: 400;
 	line-height: 1.65;
@@ -1255,35 +1265,35 @@ body.mytop-bar-modal-open {
 }
 
 .mytop-bar-modal .mytop-bar-modal-actions .mytop-bar-modal-cancel {
-	border: 1px solid var(--mytop-line);
+	border: 1px solid var(--mytop-bar-line);
 	background: #ffffff;
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 	font-weight: 600;
 }
 
 .mytop-bar-modal .mytop-bar-modal-actions .mytop-bar-modal-cancel:hover {
 	border-color: #cfc3f8;
 	background: #faf8ff;
-	color: var(--mytop-indigo);
+	color: var(--mytop-bar-indigo);
 }
 
 .mytop-bar-modal .mytop-bar-modal-actions .mytop-bar-modal-confirm {
 	padding: 0 18px;
 	border: 0;
-	background: var(--mytop-grad-tight);
+	background: var(--mytop-bar-grad-tight);
 	color: #ffffff;
 	font-weight: 700;
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .mytop-bar-modal .mytop-bar-modal-actions .mytop-bar-modal-confirm:hover {
-	background: var(--mytop-grad-hover);
+	background: var(--mytop-bar-grad-hover);
 }
 
 .mytop-bar-modal .mytop-bar-modal-actions .mytop-bar-modal-cancel:focus-visible,
 .mytop-bar-modal .mytop-bar-modal-actions .mytop-bar-modal-confirm:focus-visible {
 	outline: none;
-	box-shadow: 0 0 0 4px var(--mytop-ring);
+	box-shadow: 0 0 0 4px var(--mytop-bar-ring);
 }
 
 .mytop-bar-settings-submit .button-primary,
@@ -1292,7 +1302,7 @@ body.mytop-bar-modal-open {
 	padding: 0 24px;
 	border: 0;
 	border-radius: 11px;
-	background: var(--mytop-grad-tight);
+	background: var(--mytop-bar-grad-tight);
 	color: #ffffff;
 	font-size: 13px;
 	font-weight: 700;
@@ -1305,7 +1315,7 @@ body.mytop-bar-modal-open {
 .mytop-bar-settings-submit .button-primary:focus,
 .mytop-bar-import-btn.button-primary:hover,
 .mytop-bar-import-btn.button-primary:focus {
-	background: var(--mytop-grad-hover);
+	background: var(--mytop-bar-grad-hover);
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
@@ -1315,7 +1325,7 @@ body.mytop-bar-modal-open {
 
 .mytop-bar-settings-submit .button-primary:focus-visible {
 	outline: none;
-	box-shadow: 0 0 0 4px var(--mytop-ring);
+	box-shadow: 0 0 0 4px var(--mytop-bar-ring);
 }
 
 .mytop-bar-settings-submit .button-primary[disabled] {
@@ -1359,16 +1369,16 @@ body.mytop-bar-modal-open {
 /* Danger zone */
 
 .mytop-bar-card--danger {
-	border-color: var(--mytop-line-strong);
+	border-color: var(--mytop-bar-line-strong);
 	background: #fbfaff;
 }
 
 .mytop-bar-card--danger::before {
-	background: var(--mytop-grad);
+	background: var(--mytop-bar-grad);
 }
 
 .mytop-bar-card--danger .mytop-bar-card-head {
-	border-bottom-color: var(--mytop-line);
+	border-bottom-color: var(--mytop-bar-line);
 	background: linear-gradient(180deg, #f7f3ff 0%, #fbfaff 100%);
 }
 
@@ -1380,21 +1390,21 @@ body.mytop-bar-modal-open {
 
 .mytop-bar-card--danger .mytop-bar-card-title,
 .mytop-bar-card--danger .mytop-bar-field-title {
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 }
 
 .mytop-bar-card--danger .mytop-bar-card-desc {
-	color: var(--mytop-muted);
+	color: var(--mytop-bar-muted);
 }
 
 .mytop-bar-card--danger .button-link-delete {
-	color: var(--mytop-indigo);
+	color: var(--mytop-bar-indigo);
 	font-weight: 600;
 }
 
 .mytop-bar-card--danger .button-link-delete:hover,
 .mytop-bar-card--danger .button-link-delete:focus {
-	color: var(--mytop-sky);
+	color: var(--mytop-bar-sky);
 }
 
 .mytop-bar-card--danger .mytop-bar-field .button {
@@ -1405,12 +1415,16 @@ body.mytop-bar-modal-open {
 
 .mytop-bar-toast {
 	position: fixed;
-	top: 44px;
-	right: 20px;
+	bottom: 24px;
+	right: 24px;
 	z-index: 100000;
-	max-width: 320px;
-	padding: 13px 18px 13px 16px;
-	border: 1px solid var(--mytop-line);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	box-sizing: border-box;
+	max-width: min(360px, calc(100vw - 48px));
+	padding: 12px 18px 12px 14px;
+	border: 1px solid var(--mytop-bar-line);
 	border-left: 3px solid transparent;
 	border-radius: 12px;
 	background: #ffffff;
@@ -1419,7 +1433,7 @@ body.mytop-bar-modal-open {
 	line-height: 1.5;
 	color: #2f2d47;
 	opacity: 0;
-	transform: translateY(-10px);
+	transform: translateY(12px);
 	transition: opacity 0.24s ease, transform 0.24s ease;
 }
 
@@ -1428,12 +1442,49 @@ body.mytop-bar-modal-open {
 	transform: translateY(0);
 }
 
+.mytop-bar-toast-icon {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	color: #ffffff;
+}
+
+.mytop-bar-toast-icon .dashicons {
+	width: 17px;
+	height: 17px;
+	font-size: 17px;
+	line-height: 17px;
+	color: inherit;
+}
+
+.mytop-bar-toast-text {
+	flex: 1 1 auto;
+}
+
 .mytop-bar-toast-success {
-	border-left-color: var(--mytop-cyan);
+	border-color: var(--mytop-bar-success-line);
+	border-left-color: var(--mytop-bar-success);
+	background: var(--mytop-bar-success-surface);
+	color: var(--mytop-bar-success-ink);
+}
+
+.mytop-bar-toast-success .mytop-bar-toast-icon {
+	background: var(--mytop-bar-success);
 }
 
 .mytop-bar-toast-error {
-	border-left-color: var(--mytop-deep);
+	border-color: var(--mytop-bar-error-line);
+	border-left-color: var(--mytop-bar-error);
+	background: var(--mytop-bar-error-surface);
+	color: var(--mytop-bar-error-ink);
+}
+
+.mytop-bar-toast-error .mytop-bar-toast-icon {
+	background: var(--mytop-bar-error);
 }
 
 /* Responsive */
@@ -1587,7 +1638,7 @@ body.mytop-bar-modal-open {
 	border-radius: 999px;
 	background: linear-gradient(135deg, rgba(179, 52, 239, 0.13) 0%, rgba(0, 164, 239, 0.15) 100%);
 	box-shadow: inset 0 0 0 1px rgba(102, 48, 244, 0.16);
-	color: var(--mytop-deep);
+	color: var(--mytop-bar-deep);
 	font-size: 10.5px;
 	font-weight: 700;
 	letter-spacing: 0.06em;
@@ -1598,7 +1649,7 @@ body.mytop-bar-modal-open {
 	width: 7px;
 	height: 7px;
 	border-radius: 50%;
-	background: var(--mytop-grad-tight);
+	background: var(--mytop-bar-grad-tight);
 }
 
 .mytop-bar-side-status.is-paused {
@@ -1643,12 +1694,12 @@ body.mytop-bar-modal-open {
 
 .mytop-bar-side-list > li > span:first-child {
 	flex: 0 0 auto;
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 	text-align: left;
 }
 
 .mytop-bar-side-list > li > span:last-child {
-	color: var(--mytop-muted);
+	color: var(--mytop-bar-muted);
 	text-align: right;
 }
 
@@ -1668,7 +1719,7 @@ body.mytop-bar-modal-open {
 	gap: 10px;
 	padding: 5px 10px;
 	border-radius: 10px;
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 	font-size: 12.5px;
 	font-weight: 600;
 	text-decoration: none;
@@ -1677,8 +1728,8 @@ body.mytop-bar-modal-open {
 
 .mytop-bar-side-links a:hover,
 .mytop-bar-side-links a:focus {
-	background: var(--mytop-soft);
-	color: var(--mytop-indigo);
+	background: var(--mytop-bar-soft);
+	color: var(--mytop-bar-indigo);
 }
 
 .mytop-bar-side-links .dashicons {
@@ -1686,7 +1737,7 @@ body.mytop-bar-modal-open {
 	height: 16px;
 	font-size: 16px;
 	line-height: 16px;
-	color: var(--mytop-indigo);
+	color: var(--mytop-bar-indigo);
 	opacity: 0.7;
 }
 
@@ -1697,7 +1748,7 @@ body.mytop-bar-modal-open {
 /* Quick start card. */
 .mytop-bar-welcome .mytop-bar-card-icon {
 	border-color: transparent;
-	background: var(--mytop-grad-tight);
+	background: var(--mytop-bar-grad-tight);
 	box-shadow: none;
 	color: #ffffff;
 }
@@ -1711,7 +1762,7 @@ body.mytop-bar-modal-open {
 
 .mytop-bar-welcome-text {
 	margin: 0;
-	color: var(--mytop-body);
+	color: var(--mytop-bar-body);
 	font-size: 12.5px;
 	line-height: 1.65;
 }
@@ -1740,7 +1791,7 @@ body.mytop-bar-modal-open {
 	width: 24px;
 	height: 24px;
 	border-radius: 50%;
-	background: var(--mytop-grad-tight);
+	background: var(--mytop-bar-grad-tight);
 	color: #ffffff;
 	font-size: 11px;
 	font-weight: 700;
@@ -1755,14 +1806,14 @@ body.mytop-bar-modal-open {
 }
 
 .mytop-bar-welcome-step strong {
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 	font-size: 12.5px;
 	font-weight: 600;
 	line-height: 1.4;
 }
 
 .mytop-bar-welcome-step span {
-	color: var(--mytop-body);
+	color: var(--mytop-bar-body);
 	font-size: 12px;
 	line-height: 1.55;
 }
@@ -1836,34 +1887,34 @@ body.mytop-bar-modal-open {
 	max-width: 1320px;
 	margin: 18px 20px 24px 0;
 	padding: 18px 22px;
-	background: var(--mytop-surface);
-	border: 1px solid var(--mytop-line);
-	border-left: 3px solid var(--mytop-indigo);
+	background: var(--mytop-bar-surface);
+	border: 1px solid var(--mytop-bar-line);
+	border-left: 3px solid var(--mytop-bar-indigo);
 	border-radius: 11px;
 }
 
 .mytop-bar-review-notice-title {
 	margin: 0 0 4px;
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 	font-size: 14px;
 	line-height: 1.4;
 }
 
 .mytop-bar-review-notice-message {
 	margin: 0;
-	color: var(--mytop-body);
+	color: var(--mytop-bar-body);
 	font-size: 13px;
 	line-height: 1.5;
 }
 
 .mytop-bar-review-notice-message a {
-	color: var(--mytop-deep);
+	color: var(--mytop-bar-deep);
 	text-decoration: underline;
 	text-underline-offset: 2px;
 }
 
 .mytop-bar-review-notice-message a:hover {
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 }
 
 .mytop-bar-review-notice-actions {
@@ -1888,53 +1939,53 @@ body.mytop-bar-modal-open {
 
 .mytop-bar-review-notice-actions .button-primary.mytop-bar-review-notice-rate {
 	border: 0;
-	background: var(--mytop-grad-tight);
+	background: var(--mytop-bar-grad-tight);
 	color: #ffffff;
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .mytop-bar-review-notice-actions .button-primary.mytop-bar-review-notice-rate:hover,
 .mytop-bar-review-notice-actions .button-primary.mytop-bar-review-notice-rate:focus {
-	background: var(--mytop-grad-hover);
+	background: var(--mytop-bar-grad-hover);
 	color: #ffffff;
 }
 
 .mytop-bar-review-notice-actions .button-primary.mytop-bar-review-notice-rate:focus-visible {
 	outline: none;
-	box-shadow: 0 0 0 4px var(--mytop-ring);
+	box-shadow: 0 0 0 4px var(--mytop-bar-ring);
 }
 
 /* Two classes on the button, so WordPress' own .wp-core-ui .button rule stays out. */
 .mytop-bar-review-notice-actions .button.mytop-bar-review-notice-later {
-	border: 1px solid var(--mytop-line-strong);
-	background: var(--mytop-soft);
-	color: var(--mytop-body);
+	border: 1px solid var(--mytop-bar-line-strong);
+	background: var(--mytop-bar-soft);
+	color: var(--mytop-bar-body);
 }
 
 .mytop-bar-review-notice-actions .button.mytop-bar-review-notice-later:hover,
 .mytop-bar-review-notice-actions .button.mytop-bar-review-notice-later:focus {
-	border-color: var(--mytop-muted);
-	background: var(--mytop-soft-deep);
-	color: var(--mytop-ink);
+	border-color: var(--mytop-bar-muted);
+	background: var(--mytop-bar-soft-deep);
+	color: var(--mytop-bar-ink);
 }
 
 .mytop-bar-review-notice-dismiss {
 	margin-left: 4px;
-	color: var(--mytop-muted);
+	color: var(--mytop-bar-muted);
 	font-size: 13px;
 	text-decoration: none;
 }
 
 .mytop-bar-review-notice-dismiss:hover,
 .mytop-bar-review-notice-dismiss:focus {
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 	text-decoration: underline;
 }
 
 /* Switched on by the script after the rating answer. */
 .mytop-bar-review-notice-actions .button-primary.mytop-bar-review-notice-rate.is-thanks,
 .mytop-bar-review-notice-actions .button-primary.mytop-bar-review-notice-rate.is-thanks:hover {
-	background: var(--mytop-deep);
+	background: var(--mytop-bar-deep);
 	color: #ffffff;
 }
 
@@ -1947,16 +1998,23 @@ body.mytop-bar-modal-open {
 
 /* Dark mode, switched on by the hero toggle. */
 .mytop-bar-theme-dark {
-	--mytop-ink: #f1effa;
-	--mytop-body: #c9c6dd;
-	--mytop-muted: #9a97b3;
-	--mytop-surface: #201d31;
-	--mytop-line: #322e49;
-	--mytop-line-strong: #453f61;
-	--mytop-soft: #272338;
-	--mytop-soft-deep: #302b46;
-	--mytop-deep: #bfa8ff;
-	--mytop-ring: rgba(150, 120, 255, 0.38);
+	--mytop-bar-ink: #f1effa;
+	--mytop-bar-body: #c9c6dd;
+	--mytop-bar-muted: #9a97b3;
+	--mytop-bar-surface: #201d31;
+	--mytop-bar-line: #322e49;
+	--mytop-bar-line-strong: #453f61;
+	--mytop-bar-soft: #272338;
+	--mytop-bar-soft-deep: #302b46;
+	--mytop-bar-deep: #bfa8ff;
+	--mytop-bar-ring: rgba(150, 120, 255, 0.38);
+	--mytop-bar-success-ink: #b9f0d1;
+	--mytop-bar-success-surface: #1b2b23;
+	--mytop-bar-success-line: #26503a;
+	--mytop-bar-error-ink: #ffc9c9;
+	--mytop-bar-error-surface: #2d1d22;
+	--mytop-bar-error-line: #532a30;
+	--mytop-bar-canvas: #171526;
 }
 
 .mytop-bar-theme-dark .mytop-bar-theme-sun {
@@ -1976,9 +2034,10 @@ body.mytop-bar-modal-open {
 }
 
 /* Page ground. */
+.mytop-bar-theme-dark .mytop-bar-settings,
 .mytop-bar-theme-dark #wpbody,
 .mytop-bar-theme-dark #wpbody-content {
-	background: #171526;
+	background: var(--mytop-bar-canvas);
 }
 
 .mytop-bar-theme-dark .mytop-bar-settings {
@@ -2025,8 +2084,8 @@ body.mytop-bar-modal-open {
 }
 
 .mytop-bar-theme-dark .mytop-bar-import-input::-webkit-file-upload-button {
-	background: var(--mytop-soft-deep);
-	color: var(--mytop-ink);
+	background: var(--mytop-bar-soft-deep);
+	color: var(--mytop-bar-ink);
 }
 
 .mytop-bar-theme-dark .mytop-bar-import-input::-webkit-file-upload-button:hover {
@@ -2045,7 +2104,7 @@ body.mytop-bar-modal-open {
 }
 
 .mytop-bar-theme-dark .mytop-bar-toggle input:focus-visible + .mytop-bar-toggle-slider {
-	box-shadow: 0 0 0 4px var(--mytop-ring), inset 0 1px 2px rgba(0, 0, 0, 0.4);
+	box-shadow: 0 0 0 4px var(--mytop-bar-ring), inset 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
 .mytop-bar-theme-dark .mytop-bar-toggle-text,
@@ -2054,7 +2113,7 @@ body.mytop-bar-modal-open {
 .mytop-bar-theme-dark .mytop-bar-subfield-label,
 .mytop-bar-theme-dark .mytop-bar-role,
 .mytop-bar-theme-dark .mytop-bar-theme-name {
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 }
 
 .mytop-bar-theme-dark .mytop-bar-radio-mark,
@@ -2105,7 +2164,7 @@ body.mytop-bar-modal-open {
 .mytop-bar-theme-dark .mytop-bar-review-notice-actions .button:not(.button-primary) {
 	border-color: #453f61;
 	background: #2a2640;
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 }
 
 .mytop-bar-theme-dark .mytop-bar-settings .button:not(.button-primary):not(.button-link):hover {
@@ -2115,7 +2174,7 @@ body.mytop-bar-modal-open {
 }
 
 .mytop-bar-theme-dark .mytop-bar-card--danger .button-link-delete {
-	color: var(--mytop-deep);
+	color: var(--mytop-bar-deep);
 }
 
 /* Save bar, danger card, modal, toast and the sidebar status. */
@@ -2127,13 +2186,13 @@ body.mytop-bar-modal-open {
 .mytop-bar-theme-dark .mytop-bar-settings-submit .mytop-bar-discard-button {
 	border-color: #453f61;
 	background: #2a2640;
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 }
 
 .mytop-bar-theme-dark .mytop-bar-settings-submit .mytop-bar-discard-button:hover {
 	border-color: #5a5379;
 	background: #332e4c;
-	color: var(--mytop-deep);
+	color: var(--mytop-bar-deep);
 }
 
 .mytop-bar-theme-dark .mytop-bar-card--danger {
@@ -2165,25 +2224,29 @@ body.mytop-bar-modal-open {
 
 .mytop-bar-theme-dark .mytop-bar-modal .mytop-bar-modal-actions .mytop-bar-modal-cancel {
 	background: #2a2640;
-	color: var(--mytop-ink);
+	color: var(--mytop-bar-ink);
 }
 
 .mytop-bar-theme-dark .mytop-bar-modal .mytop-bar-modal-actions .mytop-bar-modal-cancel:hover {
 	border-color: #5a5379;
 	background: #332e4c;
-	color: var(--mytop-deep);
+	color: var(--mytop-bar-deep);
 }
 
 .mytop-bar-theme-dark .mytop-bar-toast {
+	box-shadow: 0 10px 22px -16px rgba(0, 0, 0, 0.6);
+}
+
+/* The state toasts take their surfaces from the tokens, so only the neutral one is restyled. */
+.mytop-bar-theme-dark .mytop-bar-toast:not(.mytop-bar-toast-success):not(.mytop-bar-toast-error) {
 	background: #252233;
 	color: #eae7f6;
-	box-shadow: 0 10px 22px -16px rgba(0, 0, 0, 0.6);
 }
 
 .mytop-bar-theme-dark .mytop-bar-side-status.is-paused {
 	background: #262238;
 	box-shadow: inset 0 0 0 1px #3a3552;
-	color: var(--mytop-muted);
+	color: var(--mytop-bar-muted);
 }
 
 .mytop-bar-theme-dark .mytop-bar-side-status.is-paused .mytop-bar-side-dot {

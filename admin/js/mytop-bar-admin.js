@@ -493,8 +493,18 @@ jQuery(
 			function showToast( type, message ) {
 				$( '.mytop-bar-toast' ).remove();
 
-				var $toast = $( '<div class="mytop-bar-toast mytop-bar-toast-' + type + '" role="status"></div>' )
-					.text( message )
+				var isError = 'error' === type;
+				var icon    = isError ? 'dashicons-dismiss' : 'dashicons-yes';
+
+				var $toast = $( '<div></div>' )
+					.addClass( 'mytop-bar-toast mytop-bar-toast-' + type )
+					.attr( 'role', isError ? 'alert' : 'status' )
+					.append(
+						$( '<span class="mytop-bar-toast-icon" aria-hidden="true"></span>' ).append(
+							$( '<span></span>' ).addClass( 'dashicons ' + icon )
+						)
+					)
+					.append( $( '<span class="mytop-bar-toast-text"></span>' ).text( message ) )
 					.appendTo( document.body );
 
 				window.setTimeout(
@@ -521,7 +531,7 @@ jQuery(
 
 			function doneSaving( response ) {
 				if ( response && response.success ) {
-					showToast( 'success', response.data && response.data.message ? response.data.message : 'Saved.' );
+					showToast( 'success', response.data && response.data.message ? response.data.message : mytopBar.saved );
 					markSaved();
 				} else {
 					showToast( 'error', response && response.data && response.data.message ? response.data.message : mytopBar.error );

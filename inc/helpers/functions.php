@@ -36,6 +36,25 @@ function mytop_bar_get_settings() {
 }
 
 /**
+ * Builds a short key from the announcement content.
+ *
+ * The dismissal cookie stores this key, so a visitor who closed one message
+ * still sees the next one.
+ *
+ * @since 1.0.1
+ *
+ * @param array $settings Plugin settings.
+ * @return string Key for the current announcement.
+ */
+function mytop_bar_dismiss_key( $settings ) {
+	$settings = wp_parse_args( (array) $settings, mytop_bar_default_settings() );
+
+	$content = $settings['message'] . '|' . $settings['cta_text'] . '|' . $settings['cta_url'] . '|' . $settings['countdown_end'];
+
+	return substr( md5( $content ), 0, 12 );
+}
+
+/**
  * Registers plugin default options on activation.
  *
  * @since 1.0.0
