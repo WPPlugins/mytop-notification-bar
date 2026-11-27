@@ -1,0 +1,295 @@
+/**
+ * Frontend behavior for the notification bar.
+ *
+ * @package MyTopNotificationBar
+ */
+
+( function () {
+	'use strict';
+
+	/**
+	 * Starts the countdown of one bar.
+	 *
+	 * The countdown is the only behavior an inline bar shares with the fixed
+	 * bar, so it is started per element.
+	 *
+	 * @param {Element} barEl    The bar that holds the countdown.
+	 * @param {boolean} isInline Whether the bar sits in the content.
+	 */
+	function startCountdown( barEl, isInline ) {
+		var target = barEl.querySelector( '.mytop-bar-countdown' );
+
+		if ( ! target ) {
+			return;
+		}
+
+		var endTimestamp = parseInt( target.getAttribute( 'data-end' ), 10 );
+
+		if ( ! endTimestamp ) {
+			return;
+		}
+
+		var daysEl    = target.querySelector( '.mytop-bar-days' );
+		var hoursEl   = target.querySelector( '.mytop-bar-hours' );
+		var minutesEl = target.querySelector( '.mytop-bar-minutes' );
+		var secondsEl = target.querySelector( '.mytop-bar-seconds' );
+
+		function pad( number ) {
+			return ( number < 10 ) ? '0' + number : String( number );
+		}
+
+		function tick() {
+			var diff = endTimestamp - Math.floor( Date.now() / 1000 );
+
+			if ( diff <= 0 ) {
+				var expiry = barEl.getAttribute( 'data-countdown-expiry' );
+
+				if ( 'hide_countdown' === expiry ) {
+					if ( target.parentNode ) {
+						target.parentNode.removeChild( target );
+					}
+				} else if ( 'hide_bar' === expiry ) {
+					if ( isInline ) {
+						barEl.classList.add( 'mytop-bar-closed' );
+					} else {
+						closeBar( false, false );
+					}
+				} else {
+					daysEl.textContent    = '00';
+					hoursEl.textContent   = '00';
+					minutesEl.textContent = '00';
+					secondsEl.textContent = '00';
+				}
+
+				if ( interval ) {
+					window.clearInterval( interval );
+				}
+				return;
+			}
+
+			daysEl.textContent    = pad( Math.floor( diff / 86400 ) );
+			hoursEl.textContent   = pad( Math.floor( ( diff % 86400 ) / 3600 ) );
+			minutesEl.textContent = pad( Math.floor( ( diff % 3600 ) / 60 ) );
+			secondsEl.textContent = pad( diff % 60 );
+		}
+
+		tick();
+
+		var interval = null;
+
+		interval = window.setInterval( tick, 1000 );
+	}
+
+	// Inline bars belong to the content, so the fixed bar is the only one that
+	// takes part in dismissal, scrolling and auto-close.
+	var bar = document.querySelector( '.mytop-bar:not(.mytop-bar-inline)' );
+	var inlineBars = document.querySelectorAll( '.mytop-bar-inline' );
+	var b;
+
+	for ( b = 0; b < inlineBars.length; b++ ) {
+		startCountdown( inlineBars[ b ], true );
+	}
+
+	if ( ! bar ) {
+		return;
+	}
+
+	/**
+	 * Gets the cookie flags to append when writing the dismissal cookie.
+	 *
+	 * @return {string} The cookie flags, or empty string on non-HTTPS sites.
+	 */
+	function cookieFlags() {
+		return ( 'https:' === window.location.protocol ) ? '; Secure' : '';
+	}
+
+	/**
+	 * Reads a cookie value by name.
+	 *
+	 * @param {string} name The cookie name.
+	 * @return {string} The cookie value, or an empty string.
+	 */
+	function getCookie( name ) {
+		var parts = document.cookie.split( '; ' );
+		var count = parts.length;
+		var i;
+
+		for ( i = 0; i < count; i++ ) {
+			var pair = parts[ i ].split( '=' );
+
+			if ( pair[ 0 ] === name ) {
+				return decodeURIComponent( pair.slice( 1 ).join( '=' ) );
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * Remember the dismissal for the chosen number of days, or permanently.
+	 */
+	function rememberDismissal() {
+		var days   = parseInt( bar.getAttribute( 'data-dismiss-days' ), 10 ) || 7;
+		var expiry = new Date();
+
+		if ( 'days' !== bar.getAttribute( 'data-dismiss' ) ) {
+			days = 3650; // Roughly ten years: effectively permanent.
+		}
+
+		expiry.setTime( expiry.getTime() + days * 24 * 60 * 60 * 1000 );
+		document.cookie = 'mytop_bar_dismissed=1; expires=' + expiry.toUTCString() + '; path=/; SameSite=Lax' + cookieFlags();
+	}
+
+	var closeButton   = bar.querySelector( '.mytop-bar-close' );
+	var ctaButton     = bar.querySelector( '.mytop-bar-cta' );
+	var isReopen      = '1' === bar.getAttribute( 'data-reopen' );
+	var isDismissible = bar.classList.contains( 'mytop-bar-dismissible' );
+
+	/**
+	 * Hide the bar and, optionally, remember the dismissal.
+	 *
+	 * @param {boolean} remember Whether to store the dismissal cookie.
+	 */
+	function closeBar( remember, allowReopen ) {
+		bar.classList.add( 'mytop-bar-closed' );
+
+		if ( remember ) {
+			rememberDismissal();
+		}
+
+		if ( isReopen && allowReopen !== false ) {
+			showReopenButton();
+		}
+	}
+
+	/**
+	 * Shows the button that brings a dismissed bar back.
+	 */
+	function showReopenButton() {
+		if ( document.querySelector( '.mytop-bar-reopen' ) ) {
+			return;
+		}
+
+		var reopen = document.createElement( 'button' );
+
+		reopen.setAttribute( 'type', 'button' );
+		reopen.setAttribute( 'aria-label', 'Open announcement bar' );
+		reopen.className = 'mytop-bar-reopen';
+		reopen.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V5M8.5 8.5L12 5L15.5 8.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+		if ( bar.classList.contains( 'mytop-bar-position-bottom' ) ) {
+			reopen.className += ' mytop-bar-reopen-bottom';
+		}
+
+		reopen.addEventListener(
+			'click',
+			function () {
+				bar.classList.remove( 'mytop-bar-closed' );
+				// The visitor chose to bring the bar back, so a later visit should
+				// show it again instead of hiding it behind the old dismissal.
+				document.cookie = 'mytop_bar_dismissed=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax' + cookieFlags();
+				replayAnimation();
+				reopen.parentNode.removeChild( reopen );
+			}
+		);
+
+		document.body.appendChild( reopen );
+	}
+
+	/**
+	 * Restarts the entrance animation.
+	 */
+	function replayAnimation() {
+		bar.style.animation = 'none';
+		bar.offsetHeight; // Force a reflow so the animation restarts.
+		bar.style.animation = '';
+	}
+
+	/**
+	 * Start the auto-close countdown only once the bar is actually visible.
+	 */
+	var autoCloseStarted = false;
+	var barShown         = false;
+
+	function maybeStartAutoClose() {
+		if ( ! barShown || autoCloseStarted ) {
+			return;
+		}
+
+		if ( '1' === bar.getAttribute( 'data-scroll' ) && ! bar.classList.contains( 'mytop-bar-scroll-shown' ) ) {
+			return;
+		}
+
+		autoCloseStarted = true;
+
+		var seconds = parseInt( bar.getAttribute( 'data-autoclose' ), 10 );
+
+		if ( ! seconds ) {
+			return;
+		}
+
+		window.setTimeout(
+			function () {
+				closeBar( false );
+			},
+			seconds * 1000
+		);
+	}
+
+	// Only honour a previous dismissal while dismissal is actually enabled.
+	if ( isDismissible && getCookie( 'mytop_bar_dismissed' ) ) {
+		if ( isReopen ) {
+			// With a reopen button enabled, persist the affordance so the
+			// visitor can bring the bar back after a reload.
+			bar.classList.add( 'mytop-bar-closed' );
+			showReopenButton();
+		} else {
+			bar.parentNode.removeChild( bar );
+			// The bar is removed, so there is nothing left to set up.
+			return;
+		}
+	} else {
+		barShown = true;
+	}
+
+	if ( closeButton ) {
+		closeButton.addEventListener(
+			'click',
+			function () {
+				closeBar( true );
+			}
+		);
+	}
+
+	if ( ctaButton && '1' === bar.getAttribute( 'data-close-cta' ) ) {
+		ctaButton.addEventListener(
+			'click',
+			function () {
+				closeBar( true );
+			}
+		);
+	}
+
+	// Display the bar after the chosen scroll distance, and hide it again on scroll-up.
+	if ( '1' === bar.getAttribute( 'data-scroll' ) ) {
+		var scrollOffset = parseInt( bar.getAttribute( 'data-scroll-offset' ), 10 ) || 0;
+
+		function toggleBarOnScroll() {
+			if ( window.scrollY >= scrollOffset ) {
+				bar.classList.add( 'mytop-bar-scroll-shown' );
+			} else {
+				bar.classList.remove( 'mytop-bar-scroll-shown' );
+			}
+
+			maybeStartAutoClose();
+		}
+
+		window.addEventListener( 'scroll', toggleBarOnScroll, { passive: true } );
+		toggleBarOnScroll();
+	}
+
+	// Start the auto-close timer once the bar is visible.
+	maybeStartAutoClose();
+
+	startCountdown( bar, false );
+} )();

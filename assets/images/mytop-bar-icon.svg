@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="mytop-bar-title">
+<title id="mytop-bar-title">MyTop Notification Bar</title>
+<defs><linearGradient id="mytop-bar-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0" stop-color="#b334ef"/><stop offset=".28" stop-color="#6630f4"/><stop offset=".55" stop-color="#1939f5"/><stop offset=".78" stop-color="#075af5"/><stop offset="1" stop-color="#00a4ef"/></linearGradient><linearGradient id="mytop-bar-red" x1="0%" y1="0%" x2="20%" y2="100%"><stop stop-color="#ff3932"/><stop offset="1" stop-color="#ff0808"/></linearGradient></defs>
+<style>
+.mytop-bar-ring{transform-origin:128px 53px;animation:mytop-bar-ring 5s ease-in-out infinite}
+.mytop-bar-waves{animation:mytop-bar-wave 5s ease-in-out infinite}
+.mytop-bar-dot{transform-origin:151px 66px;animation:mytop-bar-pulse 5s ease-in-out infinite}
+@keyframes mytop-bar-ring{0%,24%,100%{transform:rotate(0deg)}4%,12%{transform:rotate(5deg)}8%,16%{transform:rotate(-5deg)}20%{transform:rotate(2deg)}}
+@keyframes mytop-bar-wave{0%,24%,100%{opacity:1}5%,13%{opacity:.55}9%,17%{opacity:1}}
+@keyframes mytop-bar-pulse{0%,24%,100%{transform:scale(1)}8%{transform:scale(1.08)}16%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.mytop-bar-ring,.mytop-bar-waves,.mytop-bar-dot{animation:none}}
+</style>
+<rect width="256" height="256" rx="33" fill="url(#mytop-bar-bg)"/>
+<g class="mytop-bar-waves" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round"><path d="M82 63 C72 72 71 84 79.5 94 M88.5 70 C82.5 75 82 83 86.5 88 M174 63 C184 72 185 84 176.5 94 M167.5 70 C173.5 75 174 83 169.5 88"/></g>
+<g class="mytop-bar-ring" fill="#fff"><path d="M118.6 56.5 V52.5 A9.4 9.4 0 0 1 137.4 52.5 V56.5 C150 60.5 157.5 71.5 157.5 84.5 V92 C157.5 101 160.5 105.5 166 111.5 C169.5 115.5 166.5 118.5 162 118.5 H94 C89.5 118.5 86.5 115.5 90 111.5 C95.5 105.5 98.5 101 98.5 92 V84.5 C98.5 71.5 106 60.5 118.6 56.5 Z"/><path d="M114.5 121.5 H141.5 A13.5 13.5 0 0 1 114.5 121.5 Z"/><g class="mytop-bar-dot"><circle cx="151" cy="66" r="13" fill="url(#mytop-bar-red)"/><circle cx="156.3" cy="60.7" r="3"/></g></g>
+<g fill="#fff" fill-rule="evenodd" transform="translate(128 168) scale(.96) translate(-128 -168)">
+<path d="M51 178 L56.5 147 Q56.9 145.3 58.7 145.3 H64 Q65.3 145.3 66 147 L73.3 163.4 L86 146.5 Q87 145.3 88.6 145.3 H93.5 Q95.4 145.3 95 147.4 L90.5 178.5 Q90.2 180.5 88.3 180.5 H84 Q82 180.5 82.4 178.5 L85.2 159.5 L74.8 173.7 Q74 175.2 72.4 175.2 H71 Q69.7 175.2 69 173.7 L62.7 159.4 L59.4 178.6 Q59 180.5 57.3 180.5 H52.7 Q50.6 180.5 51 178Z"/>
+<path d="M98 152.7 H104 Q105.3 152.7 105.7 154.2 L109.3 169.4 L118 154 Q118.8 152.7 120.2 152.7 H124.5 Q127 152.7 125.8 155 L111.5 181 Q105.6 192 97 189.8 Q94 189.1 94.4 187.6 L96.1 183.5 Q96.6 181.8 98.2 182.3 Q102 183.7 104.8 178.8 L96.8 155 Q96 152.7 98 152.7Z"/>
+<path d="M129 145.3 H153 Q155 145.3 154.6 147.3 L154 150.5 Q153.7 152.2 152 152.2 H144 L140 178.7 Q139.7 180.5 138 180.5 H133 Q131.1 180.5 131.5 178.5 L135.5 152.2 H128 Q126.2 152.2 126.6 150.3 L127.2 147 Q127.5 145.3 129 145.3Z"/>
+<path d="M162.7 152 Q176 152 176 164.5 Q176 180.9 161.3 180.9 Q147.4 180.9 147.4 168 Q147.4 152 162.7 152Z M162.2 159.2 Q155.7 159.2 155.7 168 Q155.7 173.6 161.3 173.6 Q167.8 173.6 167.8 164.9 Q167.8 159.2 162.2 159.2Z"/>
+<path d="M182.3 152.7 H187 Q189 152.7 188.5 155.5 Q192.1 152 197 152 Q206.5 152 206.5 164.5 Q206.5 180.9 193.4 180.9 Q188.6 180.9 185.5 177.6 L183.8 188.3 Q183.5 190 181.8 190 H177 Q175.2 190 175.5 188 L180.4 154.5 Q180.7 152.7 182.3 152.7Z M193.4 159.2 Q186.6 159.2 186.6 168 Q186.6 173.6 192.2 173.6 Q198.4 173.6 198.4 164.8 Q198.4 159.2 193.4 159.2Z"/>
+</g>
+<path fill="#ffda00" d="M85.5 202 C110 187 143 183 165 189 C170 190.5 170.5 194 166 193.5 C139 188 111 194 85.5 203 C84 203.5 84 202.8 85.5 202 Z"/>
+</svg>

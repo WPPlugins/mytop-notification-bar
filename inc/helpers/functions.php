@@ -1,0 +1,70 @@
+<?php
+/**
+ * Plugin helper functions and lifecycle hooks.
+ *
+ * @package MyTopNotificationBar
+ */
+
+namespace MyTop\NotificationBar;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+/**
+ * Returns the plugin settings merged with the defaults.
+ *
+ * @since 1.0.0
+ *
+ * @return array Plugin settings.
+ */
+function mytop_bar_get_settings() {
+	$settings = wp_parse_args(
+		get_option( 'mytop_bar_settings', array() ),
+		mytop_bar_default_settings()
+	);
+
+	if ( 'custom' !== $settings['design_style'] ) {
+		$presets = mytop_bar_design_presets();
+
+		if ( isset( $presets[ $settings['design_style'] ] ) ) {
+			$settings = wp_parse_args( $presets[ $settings['design_style'] ]['values'], $settings );
+		}
+	}
+
+	return $settings;
+}
+
+/**
+ * Registers plugin default options on activation.
+ *
+ * @since 1.0.0
+ */
+function mytop_bar_activate() {
+	if ( false === get_option( 'mytop_bar_settings' ) ) {
+		add_option( 'mytop_bar_settings', mytop_bar_default_settings() );
+	}
+
+	Review::record_activation();
+}
+
+/**
+ * Bootstraps the plugin controllers.
+ *
+ * @since 1.0.0
+ */
+function mytop_bar_init() {
+	$frontend = new Frontend();
+	$frontend->register();
+
+	$embed = new Embed();
+	$embed->register();
+
+	if ( is_admin() ) {
+		$admin = new Admin();
+		$admin->register();
+
+		$review = new Review();
+		$review->register();
+	}
+}

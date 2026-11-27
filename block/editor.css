@@ -1,0 +1,29 @@
+/* Editor placeholder for the notification bar block. */
+
+.mytop-bar-block-preview {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding: 14px 18px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 4px;
+	background: #f6f7f7;
+	color: #1d2327;
+	font-size: 13px;
+}
+
+.mytop-bar-block-preview-badge {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #6630f4;
+}
+
+.mytop-bar-block-preview-text {
+	font-weight: 600;
+}
+
+.mytop-bar-block-preview-note {
+	color: #646970;
+}

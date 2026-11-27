@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mytop-bar/notification-bar",
+	"title": "Notification Bar",
+	"category": "widgets",
+	"icon": "bell",
+	"description": "Shows the notification bar inside the page content.",
+	"keywords": [ "notification", "bar", "announcement", "promo" ],
+	"textdomain": "mytop-notification-bar",
+	"supports": {
+		"html": false,
+		"multiple": true
+	},
+	"editorScript": "mytop-bar-block-editor",
+	"editorStyle": "mytop-bar-block-editor"
+}
