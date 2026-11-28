@@ -57,7 +57,7 @@ class Fields {
 	}
 
 	/**
-	 * Renders a labelled input setting.
+	 * Renders a labeled input setting.
 	 *
 	 * @since 1.0.0
 	 *
@@ -271,7 +271,7 @@ class Fields {
 	/**
 	 * Renders the Custom theme card.
 	 *
-	 * Distinct from the ready-made themes so it reads as an action that
+	 * Sits apart from the ready-made themes because it is an action: picking it
 	 * unlocks the color controls below the grid.
 	 *
 	 * @since 1.0.0
@@ -312,11 +312,9 @@ class Fields {
 	/**
 	 * Allowed HTML for companion sub-field controls.
 	 *
-	 * The inline HTML rendered by the toggle, radio and select helpers is
-	 * generated internally with every dynamic value already escaped, so it is
-	 * passed through a narrow allowlist. This is intentionally NOT
-	 * wp_kses_post(), whose post-content set strips form controls such as
-	 * <input> and would remove these fields from the page.
+	 * The toggle, radio and select helpers escape every value themselves, so a
+	 * narrow allowlist is enough. wp_kses_post() would strip form controls such
+	 * as <input> and remove these fields from the page.
 	 *
 	 * @since 1.0.0
 	 *

@@ -40,7 +40,7 @@
 			return ( number < 10 ) ? '0' + number : String( number );
 		}
 
-		// Stops the timer, also for a countdown that is over before it starts.
+		// Stops the timer, and also covers a countdown that is over before it starts.
 		function stop() {
 			finished = true;
 
@@ -106,6 +106,12 @@
 		return;
 	}
 
+	// The footer fallback leaves the bar at the end of the page, so put it first
+	// in the body, where wp_body_open would have printed it.
+	if ( bar.classList.contains( 'mytop-bar-fallback' ) ) {
+		document.body.insertBefore( bar, document.body.firstChild );
+	}
+
 	/**
 	 * Gets the cookie flags to append when writing the dismissal cookie.
 	 *
@@ -137,7 +143,7 @@
 		return '';
 	}
 
-	// Used to tell which announcement was closed by the visitor.
+	// Tells which announcement the visitor closed.
 	var dismissKey = bar.getAttribute( 'data-dismiss-key' ) || '';
 
 	// A stored cookie only hides the bar if it belongs to this announcement.
@@ -164,7 +170,7 @@
 		var expiry = new Date();
 
 		if ( 'days' !== bar.getAttribute( 'data-dismiss' ) ) {
-			days = 3650; // Roughly ten years: effectively permanent.
+			days = 365; // One year: effectively permanent.
 		}
 
 		expiry.setTime( expiry.getTime() + days * 24 * 60 * 60 * 1000 );
@@ -202,9 +208,10 @@
 		}
 
 		var reopen = document.createElement( 'button' );
+		var label  = ( window.mytopBarL10n && window.mytopBarL10n.openLabel ) || 'Open notification bar';
 
 		reopen.setAttribute( 'type', 'button' );
-		reopen.setAttribute( 'aria-label', 'Open announcement bar' );
+		reopen.setAttribute( 'aria-label', label );
 		reopen.className = 'mytop-bar-reopen';
 		reopen.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V5M8.5 8.5L12 5L15.5 8.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -267,7 +274,7 @@
 		);
 	}
 
-	// Only honour a previous dismissal while dismissal is actually enabled.
+	// Only honor a previous dismissal while dismissal is actually enabled.
 	if ( isDismissible && isDismissed() ) {
 		if ( isReopen ) {
 			// With a reopen button enabled, persist the affordance so the

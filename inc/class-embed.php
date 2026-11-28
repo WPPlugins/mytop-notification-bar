@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Embed {
 
 	/**
-	 * Registers the shortcode and the block on init.
+	 * Hooks the shortcode and block registration on init.
 	 *
 	 * @since 1.0.0
 	 */

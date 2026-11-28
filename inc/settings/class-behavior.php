@@ -59,12 +59,12 @@ class Behavior {
 			__( 'How long the bar stays hidden once a visitor closes it.', 'mytop-notification-bar' ),
 			$settings['dismiss_type'],
 			array(
-				'permanent' => __( 'Forever', 'mytop-notification-bar' ),
+				'permanent' => __( 'Forever (1 year)', 'mytop-notification-bar' ),
 				'days'      => __( 'For a set number of days', 'mytop-notification-bar' ),
 			),
 			'<span class="mytop-bar-subfield">' .
 				'<label class="mytop-bar-subfield-label" for="mytop-dismiss-days">' . esc_html__( 'Hide for', 'mytop-notification-bar' ) . '</label>' .
-				'<input id="mytop-dismiss-days" type="number" min="1" max="3650" class="small-text" name="mytop_bar_settings[dismiss_days]" value="' . esc_attr( absint( $settings['dismiss_days'] ) ) . '"' . ( 'days' !== $settings['dismiss_type'] ? ' disabled' : '' ) . ' />' .
+				'<input id="mytop-dismiss-days" type="number" min="1" max="365" class="small-text" name="mytop_bar_settings[dismiss_days]" value="' . esc_attr( absint( $settings['dismiss_days'] ) ) . '"' . ( 'days' !== $settings['dismiss_type'] ? ' disabled' : '' ) . ' />' .
 				'<span class="mytop-bar-subfield-unit">' . esc_html__( 'day(s)', 'mytop-notification-bar' ) . '</span>' .
 			'</span>'
 		);

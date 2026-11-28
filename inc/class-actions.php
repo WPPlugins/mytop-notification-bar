@@ -117,7 +117,13 @@ class Actions {
 
 		global $wp_filesystem;
 
-		$raw  = ( $wp_filesystem instanceof \WP_Filesystem_Base ) ? $wp_filesystem->get_contents( $file['tmp_name'] ) : false;
+		$raw = ( $wp_filesystem instanceof \WP_Filesystem_Base ) ? $wp_filesystem->get_contents( $file['tmp_name'] ) : false;
+
+		// Some hosts deny the filesystem credentials, so read the upload directly.
+		if ( ! is_string( $raw ) ) {
+			$raw = file_get_contents( $file['tmp_name'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads the uploaded temporary file, which the filesystem API cannot always reach.
+		}
+
 		$data = is_string( $raw ) ? json_decode( $raw, true ) : null;
 
 		// Nothing is imported from malformed JSON or from unknown keys.

@@ -111,7 +111,7 @@ function mytop_bar_is_active() {
 }
 
 /**
- * Checks whether the current page is in the selected page and post numbers.
+ * Checks whether the current page is one of the pages picked in the settings.
  *
  * @since 1.0.0
  *

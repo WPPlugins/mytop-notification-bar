@@ -29,6 +29,10 @@ if ( $mytop_inline ) {
 	if ( $mytop_settings['sticky'] ) {
 		$mytop_classes[] = 'mytop-bar-sticky';
 	}
+
+	if ( ! empty( $mytop_settings['fallback'] ) ) {
+		$mytop_classes[] = 'mytop-bar-fallback';
+	}
 }
 
 if ( ! empty( $mytop_settings['custom_class'] ) ) {
@@ -43,9 +47,9 @@ if ( ! empty( $mytop_settings['custom_class'] ) ) {
 
 $mytop_bar_attrs = '';
 
-// Custom ID for the bar, when set.
 $mytop_id_attr = '';
 
+// Custom ID for the bar, when set.
 if ( ! $mytop_inline && ! empty( $mytop_settings['custom_id'] ) ) {
 	$mytop_id_attr = ' id="' . esc_attr( $mytop_settings['custom_id'] ) . '"';
 }

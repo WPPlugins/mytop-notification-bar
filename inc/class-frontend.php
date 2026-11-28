@@ -45,8 +45,8 @@ class Frontend {
 	/**
 	 * Enqueues the frontend styles and scripts when the bar is active.
 	 *
-	 * Safe to call more than once. The inline placement reaches this after the
-	 * page head has been printed, where WordPress prints the styles late.
+	 * Safe to call more than once. The inline bar reaches this after the head
+	 * has been printed, so WordPress prints its styles late.
 	 *
 	 * @since 1.0.0
 	 */
@@ -76,6 +76,14 @@ class Frontend {
 			MYTOP_BAR_VERSION,
 			true
 		);
+
+		wp_localize_script(
+			'mytop-bar',
+			'mytopBarL10n',
+			array(
+				'openLabel' => __( 'Open notification bar', 'mytop-notification-bar' ),
+			)
+		);
 	}
 
 	/**
@@ -94,6 +102,12 @@ class Frontend {
 
 		if ( 'top' !== $settings['position'] ) {
 			return;
+		}
+
+		// Themes without the wp_body_open hook print the bar from wp_footer, so
+		// the script has to move it to the top of the page.
+		if ( ! did_action( 'wp_body_open' ) ) {
+			$settings['fallback'] = true;
 		}
 
 		$this->render( $settings );

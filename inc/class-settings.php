@@ -201,7 +201,7 @@ class Settings {
 		$output['custom_id']                = sanitize_title( $output['custom_id'] );
 		$output['dismissible']              = ! empty( $input['dismissible'] );
 		$output['dismiss_type']             = in_array( $output['dismiss_type'], array( 'permanent', 'days' ), true ) ? $output['dismiss_type'] : $defaults['dismiss_type'];
-		$output['dismiss_days']             = $output['dismiss_days'] ? absint( $output['dismiss_days'] ) : $defaults['dismiss_days'];
+		$output['dismiss_days']             = $output['dismiss_days'] ? min( 365, absint( $output['dismiss_days'] ) ) : $defaults['dismiss_days'];
 		$output['sticky']                   = ! empty( $input['sticky'] );
 		$output['hide_on_mobile']           = ! empty( $input['hide_on_mobile'] );
 		$output['hide_screen_width']        = $output['hide_screen_width'] ? absint( $output['hide_screen_width'] ) : $defaults['hide_screen_width'];
@@ -253,7 +253,7 @@ class Settings {
 	}
 
 	/**
-	 * Sanitizes a datetime-local value, keeping only a valid timestamp string.
+	 * Sanitizes a datetime-local value, returning an empty string when it is invalid.
 	 *
 	 * @since 1.0.0
 	 *
@@ -277,7 +277,7 @@ class Settings {
 	}
 
 	/**
-	 * Sanitizes a CSS length value, stripping anything besides length units.
+	 * Sanitizes a CSS length value, dropping anything that is not a length.
 	 *
 	 * @since 1.0.0
 	 *
@@ -290,7 +290,12 @@ class Settings {
 		$clean  = array();
 
 		foreach ( $tokens as $token ) {
-			if ( preg_match( '/^(?:\d*\.?\d+)(?:px|em|rem|%|vh|vw|vmin|vmax)$/i', $token ) ) {
+			// A bare number is a pixel value, and zero is valid without a unit.
+			if ( preg_match( '/^\d*\.?\d+$/', $token ) ) {
+				$token = ( 0.0 === (float) $token ) ? '0' : $token . 'px';
+			}
+
+			if ( preg_match( '/^(?:0|(?:\d*\.?\d+)(?:px|em|rem|%|vh|vw|vmin|vmax))$/i', $token ) ) {
 				$clean[] = $token;
 			}
 		}

@@ -207,7 +207,7 @@ jQuery(
 		var applyingPreset = false;
 		var suppressUntil  = 0;
 
-		// Filled in below; discard re-renders the design controls through it.
+		// Filled in below. Discard uses it to re-render the design controls.
 		var resyncDesignUi = null;
 
 		function currentStyle() {
@@ -335,7 +335,7 @@ jQuery(
 		var savedState    = $settingsForm.length ? $settingsForm.serialize() : '';
 		var initialState  = [];
 
-		// What the last save left behind, so a discard knows where to go back to.
+		// Values from the last save, so a discard can put them back.
 		function captureInitialState() {
 			initialState = [];
 
@@ -376,7 +376,7 @@ jQuery(
 			}
 		);
 
-		// Settings that show or lock other fields, re-run after a discard.
+		// Fields that show or lock other fields, re-applied after a discard.
 		var conditionalFields = [ 'show_on', 'visibility', 'cta_style', 'dismiss_type', 'hide_on_mobile', 'display_on_scroll', 'auto_close', 'schedule_enabled', 'countdown_enabled', 'countdown_style' ];
 
 		var $discardModal  = $( '.mytop-bar-modal' );

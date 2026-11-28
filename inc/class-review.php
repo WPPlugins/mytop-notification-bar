@@ -82,8 +82,7 @@ class Review {
 	}
 
 	/**
-	 * Prints the request, but only on the plugin screen, only after the grace
-	 * period, and only while the request has not been answered or snoozed.
+	 * Prints the request on the plugin screen once the grace period is over.
 	 *
 	 * @since 1.0.0
 	 */

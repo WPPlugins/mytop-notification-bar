@@ -1,15 +1,15 @@
 === MyTop Notification Bar ===
 Contributors: jumedeenkhan
 Donate link: https://buymeacoffee.com/jumedeenkhan
-Tags: notification, notification bar, announcement bar, top bar, countdown timer
+Tags: notification bar, announcement bar, top bar, sticky bar, countdown timer
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add a notification bar at the top of your website to display announcement, sticky notice, and countdown timer.
+MyTop Bar adds a notification bar at the top or bottom of your website for displaying announcement, sticky notice, and countdown timer.
 
 == Description ==
 MyTop Notification Bar is a best WordPress notification bar plugin for displaying announcements, offers, notices, and countdown timers at the top of your website.
@@ -35,7 +35,7 @@ Create and customize your notification bar directly from the WordPress dashboard
 * **Import & Export** – Easily back up and transfer plugin settings.
 * **Shortcode & Block** – Display the bar within posts and pages using the `[mytop_bar]` shortcode or the Notification Bar block.
 
-= What Can You Create with MyTop Bar? =
+= What Can I do with MyTop Bar? =
 
 My Top Notification Bar is ideal for displaying important messages, promoting offers, boosting conversions, and keeping your visitors informed.
 
@@ -52,7 +52,7 @@ MyTop Bar uses lightweight CSS and vanilla JavaScript on the frontend, with a sc
 
 = External Services =
 
-MyTop is fully self-contained and does not rely on external services or make external requests of its own. All plugin settings are stored locally in the WordPress database.
+My Top Bar is fully self-contained and does not rely on external services or make external requests of its own. All plugin settings are stored locally in the WordPress database.
 
 A functional cookie is used to remember when a visitor dismisses the notification bar. No personal data is collected or used for tracking.
 
@@ -76,9 +76,9 @@ Alternatively, upload the plugin ZIP file through Plugins > Add New > Upload Plu
 
 After activation, open MyTop Bar from your WordPress admin menu to configure and enable the bar.
 
-= Does MyTop work with any WordPress theme? =
+= Does MyTop Bar work with any WordPress theme? =
 
-MyTop uses the standard WordPress `wp_body_open` and `wp_footer` hooks, making it compatible with themes that properly implement these hooks.
+Yes, MyTop Bar uses the standard WordPress `wp_body_open` and `wp_footer` hooks, making it compatible with themes that properly implement these hooks.
 
 = Can I display the bar only on specific pages? =
 
@@ -100,9 +100,9 @@ The inline bar uses the same message, button, and countdown settings without the
 
 Place the shortcode on its own line or inside a Shortcode block rather than within a sentence.
 
-= Will MyTop slow down my website? =
+= Will MyTop Bar slow down my website? =
 
-MyTop is designed to minimize performance overhead by using lightweight frontend assets without external library dependencies.
+MyTop Bar plugin is designed to minimize performance overhead by using lightweight frontend assets without external library dependencies.
 
 = Why is my notification bar not showing? =
 
@@ -127,6 +127,14 @@ By default, your settings are retained. Enable "Delete data on uninstall" in the
 5. Scheduling, countdown timer settings, and timer boxes style customization.
 
 == Changelog ==
+
+= 1.0.2 =
+
+* Fixed the top bar behavior on themes without the wp_body_open hook.
+* Padding and radius fields now accept 0 and plain pixel numbers.
+* Settings import now works on hosts that block the filesystem API.
+* Set the forever dismissal behavior to last one year.
+* Reopen button label is now translatable.
 
 = 1.0.1 =
 
@@ -155,6 +163,10 @@ By default, your settings are retained. Enable "Delete data on uninstall" in the
 * Added `[mytop_bar]` shortcode and Notification Bar block.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+
+The top bar now stays at the top on every theme, and padding and radius fields accept 0.
 
 = 1.0.1 =
 
