@@ -144,6 +144,17 @@ class Frontend {
 			return;
 		}
 
+		// The reopen button needs the closed bar, so it skips this check.
+		if ( empty( $settings['reopen_button'] ) && mytop_bar_is_dismissed_by_visitor( $settings ) ) {
+			// One visitor's page must not be cached for the others.
+			if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Read by cache plugins.
+				define( 'DONOTCACHEPAGE', true );
+			}
+
+			return;
+		}
+
 		load_template( MYTOP_BAR_PATH . 'public/partials/mytop-bar-display.php', false, $settings );
 	}
 

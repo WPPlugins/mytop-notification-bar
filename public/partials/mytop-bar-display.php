@@ -78,7 +78,18 @@ if ( ! $mytop_inline ) {
 	}
 }
 
-$mytop_has_countdown = 0 < mytop_bar_countdown_timestamp( $mytop_settings ) && time() < mytop_bar_countdown_timestamp( $mytop_settings );
+// A cached page keeps its markup, so the script checks the end time again.
+if ( ! empty( $mytop_settings['schedule_enabled'] ) ) {
+	$mytop_schedule_end = mytop_bar_parse_datetime( $mytop_settings['schedule_end'] );
+
+	if ( $mytop_schedule_end ) {
+		$mytop_bar_attrs .= ' data-schedule-end="' . esc_attr( $mytop_schedule_end ) . '"';
+	}
+}
+
+$mytop_countdown_now = time();
+$mytop_countdown_end = mytop_bar_countdown_timestamp( $mytop_settings );
+$mytop_has_countdown = 0 < $mytop_countdown_end && $mytop_countdown_now < $mytop_countdown_end;
 $mytop_has_button    = ( ! empty( $mytop_settings['cta_enabled'] ) && ! empty( $mytop_settings['cta_text'] ) );
 
 if ( $mytop_has_countdown ) {
@@ -102,9 +113,17 @@ $mytop_bar_aria = $mytop_inline ? '' : ' role="region" aria-label="' . esc_attr_
 				$mytop_countdown_class .= ' mytop-bar-countdown-boxed';
 			}
 			?>
-			<span class="<?php echo esc_attr( $mytop_countdown_class ); ?>" data-end="<?php echo esc_attr( mytop_bar_countdown_timestamp( $mytop_settings ) ); ?>">
+			<?php
+			// Real numbers from the start, so the bar is right before the script runs.
+			$mytop_left    = max( 0, $mytop_countdown_end - $mytop_countdown_now );
+			$mytop_days    = sprintf( '%02d', floor( $mytop_left / 86400 ) );
+			$mytop_hours   = sprintf( '%02d', floor( ( $mytop_left % 86400 ) / 3600 ) );
+			$mytop_minutes = sprintf( '%02d', floor( ( $mytop_left % 3600 ) / 60 ) );
+			$mytop_seconds = sprintf( '%02d', $mytop_left % 60 );
+			?>
+			<span class="<?php echo esc_attr( $mytop_countdown_class ); ?>" data-end="<?php echo esc_attr( $mytop_countdown_end ); ?>">
 				<span class="mytop-bar-unit">
-					<span class="mytop-bar-days">00</span>
+					<span class="mytop-bar-days"><?php echo esc_html( $mytop_days ); ?></span>
 					<?php if ( 'boxed' === $mytop_settings['countdown_style'] ) : ?>
 						<span class="mytop-bar-unit-label"><?php esc_html_e( 'Days', 'mytop-notification-bar' ); ?></span>
 					<?php endif; ?>
@@ -113,7 +132,7 @@ $mytop_bar_aria = $mytop_inline ? '' : ' role="region" aria-label="' . esc_attr_
 					<span class="mytop-bar-sep">:</span>
 				<?php endif; ?>
 				<span class="mytop-bar-unit">
-					<span class="mytop-bar-hours">00</span>
+					<span class="mytop-bar-hours"><?php echo esc_html( $mytop_hours ); ?></span>
 					<?php if ( 'boxed' === $mytop_settings['countdown_style'] ) : ?>
 						<span class="mytop-bar-unit-label"><?php esc_html_e( 'Hours', 'mytop-notification-bar' ); ?></span>
 					<?php endif; ?>
@@ -122,7 +141,7 @@ $mytop_bar_aria = $mytop_inline ? '' : ' role="region" aria-label="' . esc_attr_
 					<span class="mytop-bar-sep">:</span>
 				<?php endif; ?>
 				<span class="mytop-bar-unit">
-					<span class="mytop-bar-minutes">00</span>
+					<span class="mytop-bar-minutes"><?php echo esc_html( $mytop_minutes ); ?></span>
 					<?php if ( 'boxed' === $mytop_settings['countdown_style'] ) : ?>
 						<span class="mytop-bar-unit-label"><?php esc_html_e( 'Minutes', 'mytop-notification-bar' ); ?></span>
 					<?php endif; ?>
@@ -131,7 +150,7 @@ $mytop_bar_aria = $mytop_inline ? '' : ' role="region" aria-label="' . esc_attr_
 					<span class="mytop-bar-sep">:</span>
 				<?php endif; ?>
 				<span class="mytop-bar-unit">
-					<span class="mytop-bar-seconds">00</span>
+					<span class="mytop-bar-seconds"><?php echo esc_html( $mytop_seconds ); ?></span>
 					<?php if ( 'boxed' === $mytop_settings['countdown_style'] ) : ?>
 						<span class="mytop-bar-unit-label"><?php esc_html_e( 'Seconds', 'mytop-notification-bar' ); ?></span>
 					<?php endif; ?>
@@ -183,7 +202,7 @@ $mytop_bar_aria = $mytop_inline ? '' : ' role="region" aria-label="' . esc_attr_
 	</div>
 
 	<?php if ( ! $mytop_inline && $mytop_settings['dismissible'] ) : ?>
-		<button class="mytop-bar-close" type="button" aria-label="<?php esc_attr_e( 'Close', 'mytop-notification-bar' ); ?>"><svg width="24" height="24" class="mytop-bar-close-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="m17.63 5.61-5.61 5.61-5.609-5.61-.801.801 5.61 5.61-5.61 5.61.801.8 5.61-5.609 5.61 5.61.8-.801-5.609-5.61 5.61-5.61" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+		<button class="mytop-bar-close" type="button" aria-label="<?php esc_attr_e( 'Close notification bar', 'mytop-notification-bar' ); ?>"><svg width="24" height="24" class="mytop-bar-close-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="m17.63 5.61-5.61 5.61-5.609-5.61-.801.801 5.61 5.61-5.61 5.61.801.8 5.61-5.609 5.61 5.61.8-.801-5.609-5.61 5.61-5.61" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 	<?php endif; ?>
 </div>
 

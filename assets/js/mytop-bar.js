@@ -64,7 +64,7 @@
 					if ( isInline ) {
 						barEl.classList.add( 'mytop-bar-closed' );
 					} else {
-						closeBar( false, false );
+						expireBar();
 					}
 				} else if ( daysEl && hoursEl && minutesEl && secondsEl ) {
 					daysEl.textContent    = '00';
@@ -94,12 +94,31 @@
 
 	// Inline bars belong to the content, so the fixed bar is the only one that
 	// takes part in dismissal, scrolling and auto-close.
+	/**
+	 * Tells whether a bar is past the end of its schedule.
+	 *
+	 * @param {Element} el The bar element.
+	 * @return {boolean} Whether the schedule has ended.
+	 */
+	function isScheduleOver( el ) {
+		var end = parseInt( el.getAttribute( 'data-schedule-end' ), 10 );
+
+		return !! end && Math.floor( Date.now() / 1000 ) > end;
+	}
+
+	var expired = false;
+	var autoCloseTimer = null;
+
 	var bar = document.querySelector( '.mytop-bar:not(.mytop-bar-inline)' );
 	var inlineBars = document.querySelectorAll( '.mytop-bar-inline' );
 	var b;
 
 	for ( b = 0; b < inlineBars.length; b++ ) {
-		startCountdown( inlineBars[ b ], true );
+		if ( isScheduleOver( inlineBars[ b ] ) ) {
+			inlineBars[ b ].classList.add( 'mytop-bar-closed' );
+		} else {
+			startCountdown( inlineBars[ b ], true );
+		}
 	}
 
 	if ( ! bar ) {
@@ -203,7 +222,7 @@
 	 * Shows the button that brings a dismissed bar back.
 	 */
 	function showReopenButton() {
-		if ( document.querySelector( '.mytop-bar-reopen' ) ) {
+		if ( expired || document.querySelector( '.mytop-bar-reopen' ) ) {
 			return;
 		}
 
@@ -232,6 +251,33 @@
 		);
 
 		document.body.appendChild( reopen );
+	}
+
+	/**
+	 * Hides the bar for good once its countdown or schedule has ended.
+	 */
+	function expireBar() {
+		var reopen = document.querySelector( '.mytop-bar-reopen' );
+
+		expired = true;
+		window.clearTimeout( autoCloseTimer );
+
+		if ( reopen && reopen.parentNode ) {
+			reopen.parentNode.removeChild( reopen );
+		}
+
+		bar.classList.add( 'mytop-bar-closed' );
+	}
+
+	/**
+	 * Sends focus to the reopen button, so a keyboard visitor keeps their place.
+	 */
+	function focusReopenButton() {
+		var reopen = document.querySelector( '.mytop-bar-reopen' );
+
+		if ( reopen ) {
+			reopen.focus();
+		}
 	}
 
 	/**
@@ -266,7 +312,7 @@
 			return;
 		}
 
-		window.setTimeout(
+		autoCloseTimer = window.setTimeout(
 			function () {
 				closeBar( false );
 			},
@@ -290,11 +336,19 @@
 		barShown = true;
 	}
 
+	// The bar stays in a cached page after the end of its schedule.
+	if ( isScheduleOver( bar ) ) {
+		expireBar();
+
+		return;
+	}
+
 	if ( closeButton ) {
 		closeButton.addEventListener(
 			'click',
 			function () {
 				closeBar( true );
+				focusReopenButton();
 			}
 		);
 	}
@@ -304,6 +358,7 @@
 			'click',
 			function () {
 				closeBar( true );
+				focusReopenButton();
 			}
 		);
 	}

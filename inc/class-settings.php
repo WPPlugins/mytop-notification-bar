@@ -196,6 +196,7 @@ class Settings {
 		$output['design_style']             = in_array( $output['design_style'], array( 'classic', 'light', 'modern', 'dark', 'promo', 'success', 'gradient', 'custom' ), true ) ? $output['design_style'] : $defaults['design_style'];
 		$output['auto_close']               = ! empty( $input['auto_close'] );
 		$output['auto_close_seconds']       = $output['auto_close_seconds'] ? absint( $output['auto_close_seconds'] ) : $defaults['auto_close_seconds'];
+		$output['auto_close_seconds']       = min( 300, max( 1, $output['auto_close_seconds'] ) );
 		$output['bar_shadow']               = in_array( $output['bar_shadow'], array( 'none', 'soft', 'medium', 'strong' ), true ) ? $output['bar_shadow'] : $defaults['bar_shadow'];
 		$output['custom_class']             = implode( ' ', array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', trim( $output['custom_class'] ) ) ) ) );
 		$output['custom_id']                = sanitize_title( $output['custom_id'] );
@@ -205,9 +206,10 @@ class Settings {
 		$output['sticky']                   = ! empty( $input['sticky'] );
 		$output['hide_on_mobile']           = ! empty( $input['hide_on_mobile'] );
 		$output['hide_screen_width']        = $output['hide_screen_width'] ? absint( $output['hide_screen_width'] ) : $defaults['hide_screen_width'];
+		$output['hide_screen_width']        = min( 1400, max( 320, $output['hide_screen_width'] ) );
 		$output['display_on_scroll']        = ! empty( $input['display_on_scroll'] );
 		if ( isset( $output['display_scroll_offset'] ) && '' !== $output['display_scroll_offset'] ) {
-			$output['display_scroll_offset'] = absint( $output['display_scroll_offset'] );
+			$output['display_scroll_offset'] = min( 5000, absint( $output['display_scroll_offset'] ) );
 		} else {
 			$output['display_scroll_offset'] = $defaults['display_scroll_offset'];
 		}
@@ -261,7 +263,8 @@ class Settings {
 	 * @return string The sanitized value.
 	 */
 	private function sanitize_datetime( $value ) {
-		$value = sanitize_text_field( $value );
+		// Seconds are dropped, so "2026-12-01T10:30:45" keeps its minutes.
+		$value = substr( sanitize_text_field( $value ), 0, 16 );
 
 		if ( '' === $value ) {
 			return '';

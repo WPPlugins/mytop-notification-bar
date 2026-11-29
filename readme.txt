@@ -1,11 +1,11 @@
 === MyTop Notification Bar ===
 Contributors: jumedeenkhan
 Donate link: https://buymeacoffee.com/jumedeenkhan
-Tags: notification bar, announcement bar, top bar, sticky bar, countdown timer
+Tags: notification bar, top bar, notification, announcement, countdown timer
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,14 @@ By default, your settings are retained. Enable "Delete data on uninstall" in the
 
 == Changelog ==
 
+= 1.0.3 =
+
+* Fixed the bar flash for visitors who already dismissed it.
+* The bar hides after its end date on cached pages too.
+* Fixed schedule and countdown dates with seconds being dropped.
+* Auto-close, mobile width and scroll offset values stay within their limits.
+* Settings screen: labels and focus fixed; Save button appears only with JavaScript.
+
 = 1.0.2 =
 
 * Fixed the top bar behavior on themes without the wp_body_open hook.
@@ -163,6 +171,10 @@ By default, your settings are retained. Enable "Delete data on uninstall" in the
 * Added `[mytop_bar]` shortcode and Notification Bar block.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+
+Dismissal, schedule and settings fixes, plus small accessibility improvements. No settings to update.
 
 = 1.0.2 =
 

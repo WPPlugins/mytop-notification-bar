@@ -270,7 +270,7 @@ class General {
 			__( 'The bar appears after this date and time. Leave empty to show immediately.', 'mytop-notification-bar' ),
 			'datetime-local',
 			'',
-			'YYYY-MM-DDTHH:MM',
+			'',
 			! $settings['schedule_enabled'],
 			date_i18n( 'Y-m-d\TH:i' )
 		);
@@ -283,7 +283,7 @@ class General {
 			__( 'The bar stops showing after this date and time.', 'mytop-notification-bar' ),
 			'datetime-local',
 			'',
-			'YYYY-MM-DDTHH:MM',
+			'',
 			! $settings['schedule_enabled']
 		);
 	}
@@ -313,7 +313,7 @@ class General {
 			__( 'The countdown counts down to this date and time.', 'mytop-notification-bar' ),
 			'datetime-local',
 			'',
-			'YYYY-MM-DDTHH:MM',
+			'',
 			! $settings['countdown_enabled'],
 			date_i18n( 'Y-m-d\TH:i' )
 		);

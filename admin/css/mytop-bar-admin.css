@@ -1089,9 +1089,9 @@
 	opacity: 0.5;
 }
 
-/* Save bar: hidden until something changes, then it follows the scroll. */
+/* Save bar: the script reveals it once something changes. */
 .mytop-bar-settings-submit {
-	display: flex;
+	display: none;
 	align-items: center;
 	flex-wrap: wrap;
 	justify-content: flex-start;
@@ -1103,14 +1103,6 @@
 	background: rgba(255, 255, 255, 0.92);
 	-webkit-backdrop-filter: blur(10px) saturate(140%);
 	backdrop-filter: blur(10px) saturate(140%);
-}
-
-/*
- * Only the script can bring the bar back, so a page without it keeps the
- * button instead of hiding the only way to save.
- */
-.mytop-bar-settings.is-enhanced .mytop-bar-settings-submit {
-	display: none;
 }
 
 .mytop-bar-settings.is-enhanced .mytop-bar-settings-form.is-dirty .mytop-bar-settings-submit {

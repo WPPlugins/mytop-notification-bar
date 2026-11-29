@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	$mytop_side_place     = isset( $mytop_side_places[ $mytop_side_settings['show_on'] ] ) ? $mytop_side_places[ $mytop_side_settings['show_on'] ] : $mytop_side_places['all'];
 	$mytop_side_live      = ! empty( $mytop_side_settings['enabled'] );
 	$mytop_side_countdown = ! empty( $mytop_side_settings['countdown_enabled'] );
-	$mytop_side_url       = 'https://mytopbar.com';
+	$mytop_side_url       = 'https://www.mytopbar.com';
 	?>
 
 	<section class="mytop-bar-card mytop-bar-side-card mytop-bar-welcome">

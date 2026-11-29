@@ -146,7 +146,7 @@ class Fields {
 		echo '<span class="mytop-bar-field-label">' . esc_html( $label ) . '</span>';
 		echo '<div class="mytop-bar-field-control">';
 
-		echo '<div class="mytop-bar-radio-group" role="radiogroup">';
+		echo '<div class="mytop-bar-radio-group" role="radiogroup" aria-label="' . esc_attr( $label ) . '">';
 
 		foreach ( $options as $value => $option_label ) {
 			printf(
