@@ -5,13 +5,14 @@ Tags: notification bar, top bar, notification, announcement, countdown timer
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-MyTop Bar adds a notification bar at the top or bottom of your website for displaying announcement, sticky notice, and countdown timer.
+MyTop Bar adds a notification bar at the top of your website for displaying announcement, notice, sticky message, and countdown timer.
 
 == Description ==
+
 MyTop Notification Bar is a best WordPress notification bar plugin for displaying announcements, offers, notices, and countdown timers at the top of your website.
 
 Create and customize your notification bar directly from the WordPress dashboard and control where, when, and to whom it appears. No coding is required.
@@ -128,6 +129,18 @@ By default, your settings are retained. Enable "Delete data on uninstall" in the
 
 == Changelog ==
 
+= 1.0.4 =
+
+* Empty button link shows text; relative links and anchors work.
+* Countdown shows up once you pick its end date.
+* Saving works without JS and no longer reports false errors.
+* Schedules no longer block saving the other settings.
+* Typing during a save no longer marks your edits as saved.
+* Pages with the bar can be cached again.
+* The bar closes when its time is up, even on an open page.
+* Outline button and inline countdown no longer disappear into the bar.
+* Uninstall clears data on every site of a multisite network.
+
 = 1.0.3 =
 
 * Fixed the bar flash for visitors who already dismissed it.
@@ -171,6 +184,10 @@ By default, your settings are retained. Enable "Delete data on uninstall" in the
 * Added `[mytop_bar]` shortcode and Notification Bar block.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+
+Countdown, schedule, save and cache fixes. No settings to update.
 
 = 1.0.3 =
 

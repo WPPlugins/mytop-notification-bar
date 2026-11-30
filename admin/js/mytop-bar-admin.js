@@ -335,25 +335,35 @@ jQuery(
 		var savedState    = $settingsForm.length ? $settingsForm.serialize() : '';
 		var initialState  = [];
 
-		// Values from the last save, so a discard can put them back.
-		function captureInitialState() {
-			initialState = [];
+		// Values as they are in the form right now.
+		function currentFieldState() {
+			var state = [];
 
 			$fields.each(
 				function () {
-					initialState.push( { value: this.value, checked: this.checked } );
+					state.push( { value: this.value, checked: this.checked } );
 				}
 			);
+
+			return state;
+		}
+
+		// Values from the last save, so a discard can put them back.
+		function captureInitialState() {
+			initialState = currentFieldState();
 		}
 
 		function syncDirtyState() {
 			$settingsForm.toggleClass( 'is-dirty', $settingsForm.serialize() !== savedState );
 		}
 
-		function markSaved() {
-			savedState = $settingsForm.serialize();
+		// Only what was sent counts as saved, so edits made meanwhile stay unsaved.
+		function markSaved( snapshot ) {
+			snapshot = snapshot || { serialized: $settingsForm.serialize(), fields: currentFieldState() };
 
-			captureInitialState();
+			savedState   = snapshot.serialized;
+			initialState = snapshot.fields;
+
 			syncDirtyState();
 		}
 
@@ -529,10 +539,10 @@ jQuery(
 				);
 			}
 
-			function doneSaving( response ) {
+			function doneSaving( response, snapshot ) {
 				if ( response && response.success ) {
 					showToast( 'success', response.data && response.data.message ? response.data.message : mytopBar.saved );
-					markSaved();
+					markSaved( snapshot );
 				} else {
 					showToast( 'error', response && response.data && response.data.message ? response.data.message : mytopBar.error );
 				}
@@ -546,16 +556,28 @@ jQuery(
 				function ( event ) {
 					event.preventDefault();
 
+					// One save at a time; the button holds that state.
+					if ( $saveButton.prop( 'disabled' ) ) {
+						return;
+					}
+
+					var snapshot = {
+						serialized: $settingsForm.serialize(),
+						fields: currentFieldState()
+					};
+
 					$saveButton.prop( 'disabled', true ).addClass( 'is-saving' );
 					$saveLabel.text( mytopBar.saving );
 
 					$.post(
 						mytopBar.ajaxUrl,
-						'action=mytop_save_settings&nonce=' + encodeURIComponent( mytopBar.nonce ) + '&' + $settingsForm.serialize(),
-						doneSaving
+						'action=mytop_save_settings&nonce=' + encodeURIComponent( mytopBar.nonce ) + '&' + snapshot.serialized,
+						function ( response ) {
+							doneSaving( response, snapshot );
+						}
 					).fail(
 						function () {
-							doneSaving( null );
+							doneSaving( null, snapshot );
 						}
 					);
 				}

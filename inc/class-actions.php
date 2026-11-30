@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Handles settings reset, export and import.
+ * Handles settings reset, save, export and import.
  *
  * @since 1.0.0
  */
@@ -60,6 +60,33 @@ class Actions {
 			)
 		);
 
+		exit;
+	}
+
+	/**
+	 * Saves the settings form when it is posted without JavaScript, as the
+	 * fallback for the AJAX save.
+	 *
+	 * @since 1.0.4
+	 */
+	public function handle_save() {
+		// admin-ajax.php fires admin_init too, and the AJAX save posts the same fields.
+		if ( wp_doing_ajax() ) {
+			return;
+		}
+
+		if ( ! isset( $_POST['mytop_bar_settings'] ) || ! current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only decides whether to run; the nonce is verified on the next line.
+			return;
+		}
+
+		check_admin_referer( 'mytop_save_settings' );
+
+		$input  = wp_unslash( $_POST['mytop_bar_settings'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified above; every field is sanitised by Settings::save().
+		$result = $this->settings->save( $input );
+
+		set_transient( 'mytop_bar_save_message', $result['success'] ? 'success' : $result['message'], 30 );
+
+		wp_safe_redirect( admin_url( 'admin.php?page=mytop-bar' ) );
 		exit;
 	}
 

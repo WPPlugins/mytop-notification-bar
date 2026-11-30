@@ -36,6 +36,7 @@ class Frontend {
 	 */
 	public function register() {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
+		add_action( 'wp_head', array( __CLASS__, 'print_dismiss_script' ), 1 );
 		add_action( 'wp_body_open', array( $this, 'render_top_bar' ) );
 		// Fallback for themes that do not call the wp_body_open hook.
 		add_action( 'wp_footer', array( $this, 'render_top_bar' ) );
@@ -82,6 +83,33 @@ class Frontend {
 			'mytopBarL10n',
 			array(
 				'openLabel' => __( 'Open notification bar', 'mytop-notification-bar' ),
+			)
+		);
+	}
+
+	/**
+	 * Hides the bar for a visitor who dismissed it before the page shows.
+	 *
+	 * Every visitor gets the same markup so pages stay cacheable. The cookie is
+	 * read in the browser instead.
+	 *
+	 * @since 1.0.4
+	 */
+	public static function print_dismiss_script() {
+		if ( ! mytop_bar_is_active() ) {
+			return;
+		}
+
+		$settings = mytop_bar_get_settings();
+
+		if ( empty( $settings['dismissible'] ) ) {
+			return;
+		}
+
+		wp_print_inline_script_tag(
+			sprintf(
+				'( function () { try { var m = document.cookie.match( /(?:^|;\\s*)mytop_bar_dismissed=([^;]*)/ ); if ( m && decodeURIComponent( m[ 1 ] ) === %s ) { document.documentElement.classList.add( "mytop-bar-dismissed" ); } } catch ( e ) {} }() );',
+				wp_json_encode( mytop_bar_dismiss_key( $settings ) )
 			)
 		);
 	}
@@ -141,17 +169,6 @@ class Frontend {
 		$this->rendered = true;
 
 		if ( ! mytop_bar_is_active() ) {
-			return;
-		}
-
-		// The reopen button needs the closed bar, so it skips this check.
-		if ( empty( $settings['reopen_button'] ) && mytop_bar_is_dismissed_by_visitor( $settings ) ) {
-			// One visitor's page must not be cached for the others.
-			if ( ! defined( 'DONOTCACHEPAGE' ) ) {
-				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Read by cache plugins.
-				define( 'DONOTCACHEPAGE', true );
-			}
-
 			return;
 		}
 
@@ -240,8 +257,8 @@ class Frontend {
 		}
 
 		if ( 'outline' === $settings['cta_style'] ) {
-			$css .= '.mytop-bar .mytop-bar-button.mytop-bar-outline{background:transparent;color:' . $settings['cta_btn_text'] . ';border:2px solid ' . $settings['cta_btn_text'] . ';}';
-			$css .= '.mytop-bar .mytop-bar-button.mytop-bar-outline:hover,.mytop-bar .mytop-bar-button.mytop-bar-outline:focus{background:' . $settings['cta_btn_text'] . ';color:' . $settings['cta_btn_background'] . ';}';
+			$css .= '.mytop-bar .mytop-bar-button.mytop-bar-outline{background:transparent;color:' . $settings['text_color'] . ';border:2px solid ' . $settings['text_color'] . ';}';
+			$css .= '.mytop-bar .mytop-bar-button.mytop-bar-outline:hover,.mytop-bar .mytop-bar-button.mytop-bar-outline:focus{background:' . $settings['text_color'] . ';color:' . $settings['background'] . ';}';
 		}
 
 		if ( $settings['hide_on_mobile'] ) {
@@ -249,8 +266,10 @@ class Frontend {
 			$css  .= '@media (max-width:' . $width . 'px){.mytop-bar,.mytop-bar-reopen{display:none!important;}}';
 		}
 
-		if ( ! empty( $settings['countdown_color'] ) ) {
-			$css .= '.mytop-bar-countdown{color:' . $settings['countdown_color'] . ';}';
+		$countdown_color = ( 'inline' === $settings['countdown_style'] ) ? $settings['text_color'] : $settings['countdown_color'];
+
+		if ( ! empty( $countdown_color ) ) {
+			$css .= '.mytop-bar-countdown{color:' . $countdown_color . ';}';
 		}
 
 		if ( ! empty( $settings['countdown_font_size'] ) ) {

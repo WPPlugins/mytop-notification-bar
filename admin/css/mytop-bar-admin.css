@@ -1089,9 +1089,9 @@
 	opacity: 0.5;
 }
 
-/* Save bar: the script reveals it once something changes. */
+/* Save bar: visible by default, so the form still saves without JavaScript. */
 .mytop-bar-settings-submit {
-	display: none;
+	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
 	justify-content: flex-start;
@@ -1103,6 +1103,11 @@
 	background: rgba(255, 255, 255, 0.92);
 	-webkit-backdrop-filter: blur(10px) saturate(140%);
 	backdrop-filter: blur(10px) saturate(140%);
+}
+
+/* The script hides it again and reveals it once something changes. */
+.mytop-bar-settings.is-enhanced .mytop-bar-settings-form:not(.is-dirty) .mytop-bar-settings-submit {
+	display: none;
 }
 
 .mytop-bar-settings.is-enhanced .mytop-bar-settings-form.is-dirty .mytop-bar-settings-submit {

@@ -69,6 +69,7 @@ class Admin {
 
 		add_action( 'admin_menu', array( $this, 'add_menu_page' ) );
 		add_action( 'wp_ajax_mytop_save_settings', array( $this->settings, 'save_settings' ) );
+		add_action( 'admin_init', array( $this->actions, 'handle_save' ) );
 		add_action( 'admin_init', array( $this->actions, 'handle_reset' ) );
 		add_action( 'admin_init', array( $this->actions, 'handle_export' ) );
 		add_action( 'admin_init', array( $this->actions, 'handle_import' ) );

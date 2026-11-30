@@ -23,6 +23,14 @@
 }
 
 /*
+ * Added by the head script when the visitor already closed the bar. Inline
+ * bars are part of the content and have no close button.
+ */
+.mytop-bar-dismissed .mytop-bar:not(.mytop-bar-inline) {
+	display: none;
+}
+
+/*
  * A top bar leaves the flow when it is sticky or shown on scroll, so it has to
  * clear the fixed WordPress admin toolbar itself.
  */
@@ -168,7 +176,6 @@
 	border: 0;
 	font-family: inherit;
 	font-size: inherit;
-	cursor: pointer;
 }
 
 .mytop-bar-close {

@@ -14,9 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * The ready-made style themes.
  *
- * Each preset is a curated set of the plugin's own visual settings. Selecting
- * one in the settings UI fills the matching design fields with these values,
- * so the bar renders from the same settings as any custom design.
+ * Each preset is a set of the plugin's own visual settings. Picking one in the
+ * settings UI fills the matching design fields with these values, so the bar
+ * renders from the same settings as any custom design.
  *
  * @since 1.0.0
  *

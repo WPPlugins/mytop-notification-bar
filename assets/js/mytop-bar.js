@@ -106,6 +106,39 @@
 		return !! end && Math.floor( Date.now() / 1000 ) > end;
 	}
 
+	// The longest delay setTimeout() accepts, in milliseconds.
+	var MAX_TIMEOUT = 2147483647;
+
+	/**
+	 * Runs a callback once the bar's schedule ends, since a page can stay open
+	 * past it.
+	 *
+	 * @param {Element}  el       The bar element.
+	 * @param {Function} callback Receives the bar element.
+	 */
+	function onScheduleEnd( el, callback ) {
+		var end = parseInt( el.getAttribute( 'data-schedule-end' ), 10 );
+
+		if ( ! end ) {
+			return;
+		}
+
+		// The end second still shows the bar, so wait one second more.
+		var delay = ( end + 1 ) * 1000 - Date.now();
+
+		// A longer wait overflows setTimeout and would fire right away.
+		if ( delay > MAX_TIMEOUT ) {
+			return;
+		}
+
+		window.setTimeout(
+			function () {
+				callback( el );
+			},
+			Math.max( delay, 0 )
+		);
+	}
+
 	var expired = false;
 	var autoCloseTimer = null;
 
@@ -118,6 +151,12 @@
 			inlineBars[ b ].classList.add( 'mytop-bar-closed' );
 		} else {
 			startCountdown( inlineBars[ b ], true );
+			onScheduleEnd(
+				inlineBars[ b ],
+				function ( el ) {
+					el.classList.add( 'mytop-bar-closed' );
+				}
+			);
 		}
 	}
 
@@ -242,6 +281,8 @@
 			'click',
 			function () {
 				bar.classList.remove( 'mytop-bar-closed' );
+				// The head script hid the bar, so drop that class to show it again.
+				document.documentElement.classList.remove( 'mytop-bar-dismissed' );
 				// The visitor chose to bring the bar back, so a later visit should
 				// show it again instead of hiding it behind the old dismissal.
 				document.cookie = 'mytop_bar_dismissed=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax' + cookieFlags();
@@ -342,6 +383,9 @@
 
 		return;
 	}
+
+	// A page can outlive the schedule.
+	onScheduleEnd( bar, expireBar );
 
 	if ( closeButton ) {
 		closeButton.addEventListener(

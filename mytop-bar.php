@@ -18,6 +18,7 @@ require_once MYTOP_BAR_PATH . 'inc/helpers/defaults.php';
 require_once MYTOP_BAR_PATH . 'inc/helpers/presets.php';
 require_once MYTOP_BAR_PATH . 'inc/helpers/conditions.php';
 require_once MYTOP_BAR_PATH . 'inc/helpers/functions.php';
+require_once MYTOP_BAR_PATH . 'inc/helpers/deprecated.php';
 require_once MYTOP_BAR_PATH . 'inc/class-frontend.php';
 require_once MYTOP_BAR_PATH . 'inc/class-embed.php';
 require_once MYTOP_BAR_PATH . 'inc/class-fields.php';

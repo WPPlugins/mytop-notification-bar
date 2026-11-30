@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Settings {
 
 	/**
-	 * Saves the submitted settings through the admin AJAX handler.
+	 * Saves submitted settings through the admin AJAX handler.
 	 *
 	 * @since 1.0.0
 	 */
@@ -31,22 +31,52 @@ class Settings {
 		}
 
 		$input = isset( $_POST['mytop_bar_settings'] ) ? wp_unslash( $_POST['mytop_bar_settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- Nonce verified above; every field is sanitised by sanitize() before saving.
+
+		$result = $this->save( $input );
+
+		if ( ! $result['success'] ) {
+			wp_send_json_error( array( 'message' => $result['message'] ) );
+		}
+
+		wp_send_json_success( array( 'message' => $result['message'] ) );
+	}
+
+	/**
+	 * Sanitizes, validates and stores submitted settings.
+	 *
+	 * Shared by the AJAX handler and the plain form post.
+	 *
+	 * @since 1.0.4
+	 *
+	 * @param array $input The submitted settings.
+	 * @return array Whether the save succeeded, and the message to show.
+	 */
+	public function save( $input ) {
 		$input = is_array( $input ) ? $input : array();
 		$input = $this->complete_settings( $input );
 
 		if ( ! $this->valid_import_payload( $input, mytop_bar_default_settings() ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid data provided.', 'mytop-notification-bar' ) ) );
+			return array(
+				'success' => false,
+				'message' => __( 'Invalid data provided.', 'mytop-notification-bar' ),
+			);
 		}
 
 		$error = $this->validate_settings( $input );
 
 		if ( $error ) {
-			wp_send_json_error( array( 'message' => $error ) );
+			return array(
+				'success' => false,
+				'message' => $error,
+			);
 		}
 
 		update_option( 'mytop_bar_settings', $this->sanitize( $input ) );
 
-		wp_send_json_success( array( 'message' => __( 'Your Settings saved successfully', 'mytop-notification-bar' ) ) );
+		return array(
+			'success' => true,
+			'message' => __( 'Your Settings saved successfully', 'mytop-notification-bar' ),
+		);
 	}
 
 	/**
@@ -99,6 +129,15 @@ class Settings {
 	 * @return string An error message, empty when the settings are valid.
 	 */
 	public function validate_settings( $input ) {
+		// A timer with no end date never renders, so the setting is refused.
+		if ( ! empty( $input['countdown_enabled'] ) ) {
+			$countdown_end = $this->sanitize_datetime( isset( $input['countdown_end'] ) ? $input['countdown_end'] : '' );
+
+			if ( '' === $countdown_end ) {
+				return __( 'Add an end date and time for the countdown, or turn the countdown timer off.', 'mytop-notification-bar' );
+			}
+		}
+
 		if ( empty( $input['schedule_enabled'] ) ) {
 			return '';
 		}

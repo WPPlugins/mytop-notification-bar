@@ -55,24 +55,6 @@ function mytop_bar_dismiss_key( $settings ) {
 }
 
 /**
- * Checks whether the visitor already closed the current announcement.
- *
- * @since 1.0.3
- *
- * @param array $settings Plugin settings.
- * @return bool
- */
-function mytop_bar_is_dismissed_by_visitor( $settings ) {
-	if ( empty( $settings['dismissible'] ) || empty( $_COOKIE['mytop_bar_dismissed'] ) ) {
-		return false;
-	}
-
-	$stored = sanitize_text_field( wp_unslash( $_COOKIE['mytop_bar_dismissed'] ) );
-
-	return mytop_bar_dismiss_key( $settings ) === $stored;
-}
-
-/**
  * Registers plugin default options on activation.
  *
  * @since 1.0.0

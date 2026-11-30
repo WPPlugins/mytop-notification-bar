@@ -189,8 +189,8 @@ class General {
 			'mytop_bar_settings[cta_url]',
 			__( 'Button link', 'mytop-notification-bar' ),
 			$settings['cta_url'],
-			__( 'Where the button or link goes. Leave empty to hide it.', 'mytop-notification-bar' ),
-			'url',
+			__( 'Where the button or link goes. Leave empty to show only the text button.', 'mytop-notification-bar' ),
+			'text',
 			'regular-text'
 		);
 
@@ -261,7 +261,6 @@ class General {
 			__( 'Enable schedule', 'mytop-notification-bar' )
 		);
 
-		// Prevent a schedule start that is already in the past.
 		$this->fields->render_input_field(
 			'mytop-schedule-start',
 			'mytop_bar_settings[schedule_start]',
@@ -271,8 +270,7 @@ class General {
 			'datetime-local',
 			'',
 			'',
-			! $settings['schedule_enabled'],
-			date_i18n( 'Y-m-d\TH:i' )
+			! $settings['schedule_enabled']
 		);
 
 		$this->fields->render_input_field(
@@ -304,7 +302,6 @@ class General {
 			__( 'Enable countdown timer', 'mytop-notification-bar' )
 		);
 
-		/* min set to "now" so a past countdown end date cannot be selected. */
 		$this->fields->render_input_field(
 			'mytop-countdown-end',
 			'mytop_bar_settings[countdown_end]',
@@ -314,8 +311,7 @@ class General {
 			'datetime-local',
 			'',
 			'',
-			! $settings['countdown_enabled'],
-			date_i18n( 'Y-m-d\TH:i' )
+			! $settings['countdown_enabled']
 		);
 
 		$this->fields->render_select_field(

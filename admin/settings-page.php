@@ -32,6 +32,19 @@ if ( $mytop_import_message ) {
 		echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Import failed: the file is not a valid settings backup.', 'mytop-notification-bar' ) . '</p></div>';
 	}
 }
+
+// Shown after a save that came from the plain form post instead of AJAX.
+$mytop_save_message = get_transient( 'mytop_bar_save_message' );
+
+if ( $mytop_save_message ) {
+	delete_transient( 'mytop_bar_save_message' );
+
+	if ( 'success' === $mytop_save_message ) {
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Your Settings saved successfully', 'mytop-notification-bar' ) . '</p></div>';
+	} else {
+		echo '<div class="notice notice-error is-dismissible"><p>' . esc_html( $mytop_save_message ) . '</p></div>';
+	}
+}
 ?>
 
 <div class="wrap mytop-bar-settings">
@@ -79,6 +92,8 @@ if ( $mytop_import_message ) {
 		<div class="mytop-bar-sections">
 
 		<form id="mytop-bar-settings-form" class="mytop-bar-settings-form" method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=mytop-bar' ) ); ?>">
+
+			<?php wp_nonce_field( 'mytop_save_settings' ); ?>
 
 			<?php require MYTOP_BAR_PATH . 'admin/partials/general-tab.php'; ?>
 
