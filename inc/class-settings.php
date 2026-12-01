@@ -71,7 +71,16 @@ class Settings {
 			);
 		}
 
-		update_option( 'mytop_bar_settings', $this->sanitize( $input ) );
+		$sanitized = $this->sanitize( $input );
+		$saved     = update_option( 'mytop_bar_settings', $sanitized );
+
+		// update_option() also returns false when nothing changed.
+		if ( ! $saved && get_option( 'mytop_bar_settings' ) !== $sanitized ) {
+			return array(
+				'success' => false,
+				'message' => __( 'Your settings could not be saved. Please try again.', 'mytop-notification-bar' ),
+			);
+		}
 
 		return array(
 			'success' => true,
@@ -229,7 +238,7 @@ class Settings {
 		$output['close_button_color']       = $this->sanitize_color( $output['close_button_color'], '' );
 		$output['text_font_size']           = '' === $output['text_font_size'] ? '' : absint( $output['text_font_size'] );
 		$output['bar_padding']              = $this->sanitize_css_length( $output['bar_padding'], $defaults['bar_padding'] );
-		$output['bar_height']               = $output['bar_height'] ? absint( $output['bar_height'] ) : $defaults['bar_height'];
+		$output['bar_height']               = '' === $output['bar_height'] ? '' : absint( $output['bar_height'] );
 		$output['bar_animation']            = in_array( $output['bar_animation'], array( 'none', 'fade', 'slide', 'drop' ), true ) ? $output['bar_animation'] : $defaults['bar_animation'];
 		$output['text_align']               = in_array( $output['text_align'], array( 'left', 'center', 'right' ), true ) ? $output['text_align'] : $defaults['text_align'];
 		$output['design_style']             = in_array( $output['design_style'], array( 'classic', 'light', 'modern', 'dark', 'promo', 'success', 'gradient', 'custom' ), true ) ? $output['design_style'] : $defaults['design_style'];

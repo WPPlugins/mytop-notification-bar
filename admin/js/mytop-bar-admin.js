@@ -155,17 +155,6 @@ jQuery(
 			).trigger( 'change' );
 		}
 
-		if ( $( '.mytop-bar-cta-styles' ).length ) {
-			$( 'input[name="mytop_bar_settings[cta_style]"]' ).on(
-				'change',
-				function () {
-					var value = $( 'input[name="mytop_bar_settings[cta_style]"]:checked' ).val();
-
-					$( '.mytop-bar-cta-styles' ).toggleClass( 'is-visible', 'link' !== value );
-				}
-			).trigger( 'change' );
-		}
-
 		$( 'input[name="mytop_bar_settings[visibility]"]' ).on(
 			'change',
 			function () {

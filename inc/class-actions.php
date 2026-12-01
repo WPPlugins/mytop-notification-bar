@@ -164,8 +164,14 @@ class Actions {
 				$error     = $this->settings->validate_settings( $sanitized );
 
 				if ( ! $error ) {
-					update_option( 'mytop_bar_settings', $sanitized );
-					set_transient( 'mytop_bar_import_message', 'success', 30 );
+					$saved = update_option( 'mytop_bar_settings', $sanitized );
+
+					// update_option() also returns false when nothing changed.
+					if ( $saved || get_option( 'mytop_bar_settings' ) === $sanitized ) {
+						set_transient( 'mytop_bar_import_message', 'success', 30 );
+					} else {
+						set_transient( 'mytop_bar_import_message', 'failed', 30 );
+					}
 				} else {
 					set_transient( 'mytop_bar_import_message', 'invalid', 30 );
 				}

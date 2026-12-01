@@ -28,6 +28,8 @@ if ( $mytop_import_message ) {
 
 	if ( 'success' === $mytop_import_message ) {
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings imported successfully.', 'mytop-notification-bar' ) . '</p></div>';
+	} elseif ( 'failed' === $mytop_import_message ) {
+		echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Import failed: the settings could not be saved. Please try again.', 'mytop-notification-bar' ) . '</p></div>';
 	} else {
 		echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Import failed: the file is not a valid settings backup.', 'mytop-notification-bar' ) . '</p></div>';
 	}

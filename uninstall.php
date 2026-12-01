@@ -33,7 +33,7 @@ function mytop_bar_uninstall_site_data() {
 }
 
 if ( is_multisite() ) {
-	foreach ( get_sites( array( 'fields' => 'ids' ) ) as $mytop_site_id ) {
+	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $mytop_site_id ) {
 		switch_to_blog( $mytop_site_id );
 		mytop_bar_uninstall_site_data();
 		restore_current_blog();

@@ -60,17 +60,10 @@
 					if ( target.parentNode ) {
 						target.parentNode.removeChild( target );
 					}
-				} else if ( 'hide_bar' === expiry ) {
-					if ( isInline ) {
-						barEl.classList.add( 'mytop-bar-closed' );
-					} else {
-						expireBar();
-					}
-				} else if ( daysEl && hoursEl && minutesEl && secondsEl ) {
-					daysEl.textContent    = '00';
-					hoursEl.textContent   = '00';
-					minutesEl.textContent = '00';
-					secondsEl.textContent = '00';
+				} else if ( isInline ) {
+					barEl.classList.add( 'mytop-bar-closed' );
+				} else {
+					expireBar();
 				}
 
 				stop();
@@ -123,20 +116,19 @@
 			return;
 		}
 
-		// The end second still shows the bar, so wait one second more.
-		var delay = ( end + 1 ) * 1000 - Date.now();
+		// The end second still shows the bar, so wait it out in steps setTimeout can hold.
+		function wait() {
+			var delay = ( end + 1 ) * 1000 - Date.now();
 
-		// A longer wait overflows setTimeout and would fire right away.
-		if ( delay > MAX_TIMEOUT ) {
-			return;
+			if ( delay <= 0 ) {
+				callback( el );
+				return;
+			}
+
+			window.setTimeout( wait, Math.min( delay, MAX_TIMEOUT ) );
 		}
 
-		window.setTimeout(
-			function () {
-				callback( el );
-			},
-			Math.max( delay, 0 )
-		);
+		wait();
 	}
 
 	var expired = false;
@@ -194,7 +186,12 @@
 			var pair = parts[ i ].split( '=' );
 
 			if ( pair[ 0 ] === name ) {
-				return decodeURIComponent( pair.slice( 1 ).join( '=' ) );
+				try {
+					return decodeURIComponent( pair.slice( 1 ).join( '=' ) );
+				} catch ( e ) {
+					// A broken value counts as no cookie.
+					return '';
+				}
 			}
 		}
 
@@ -248,7 +245,11 @@
 	function closeBar( remember, allowReopen ) {
 		bar.classList.add( 'mytop-bar-closed' );
 
-		if ( remember ) {
+		// Drop a pending auto-close so it cannot fire on a hidden bar.
+		window.clearTimeout( autoCloseTimer );
+		autoCloseStarted = false;
+
+		if ( remember && isDismissible ) {
 			rememberDismissal();
 		}
 
@@ -288,6 +289,9 @@
 				document.cookie = 'mytop_bar_dismissed=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax' + cookieFlags();
 				replayAnimation();
 				reopen.parentNode.removeChild( reopen );
+
+				// The reopened bar gets a fresh auto-close countdown.
+				maybeStartAutoClose();
 			}
 		);
 

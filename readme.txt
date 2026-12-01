@@ -1,19 +1,19 @@
 === MyTop Notification Bar ===
 Contributors: jumedeenkhan
 Donate link: https://buymeacoffee.com/jumedeenkhan
-Tags: notification bar, top bar, notification, announcement, countdown timer
+Tags: notification bar, announcement bar, top bar, sticky bar, countdown timer
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-MyTop Bar adds a notification bar at the top of your website for displaying announcement, notice, sticky message, and countdown timer.
+MyTop Bar adds a notification bar at the top of your website for announcements, notices, sticky messages and countdown timers.
 
 == Description ==
 
-MyTop Notification Bar is a best WordPress notification bar plugin for displaying announcements, offers, notices, and countdown timers at the top of your website.
+MyTop Notification Bar is the best WordPress notification bar plugin for announcements, offers, notices and countdown timers at the top of your website.
 
 Create and customize your notification bar directly from the WordPress dashboard and control where, when, and to whom it appears. No coding is required.
 
@@ -53,7 +53,7 @@ MyTop Bar uses lightweight CSS and vanilla JavaScript on the frontend, with a sc
 
 = External Services =
 
-My Top Bar is fully self-contained and does not rely on external services or make external requests of its own. All plugin settings are stored locally in the WordPress database.
+My Top Notification Bar is self-contained and does not rely on external services or make external requests. All plugin settings are stored locally in the WordPress database.
 
 A functional cookie is used to remember when a visitor dismisses the notification bar. No personal data is collected or used for tracking.
 
@@ -79,7 +79,7 @@ After activation, open MyTop Bar from your WordPress admin menu to configure and
 
 = Does MyTop Bar work with any WordPress theme? =
 
-Yes, MyTop Bar uses the standard WordPress `wp_body_open` and `wp_footer` hooks, making it compatible with themes that properly implement these hooks.
+Yes. MyTop Bar uses the standard WordPress `wp_body_open` and `wp_footer` hooks, so it works with any theme that implements them.
 
 = Can I display the bar only on specific pages? =
 
@@ -103,7 +103,7 @@ Place the shortcode on its own line or inside a Shortcode block rather than with
 
 = Will MyTop Bar slow down my website? =
 
-MyTop Bar plugin is designed to minimize performance overhead by using lightweight frontend assets without external library dependencies.
+The frontend loads one small CSS file and one small script of under 5 KB, with no jQuery and no external requests.
 
 = Why is my notification bar not showing? =
 
@@ -113,7 +113,7 @@ Clear your website cache if necessary.
 
 = Does the plugin collect or share any user data? =
 
-No. MyTop does not track visitors, collect personal data for its own purposes, or send information to external services.
+No. The plugin does not track visitors, collect personal data, or send anything to external services.
 
 = Are my settings deleted when I uninstall the plugin? =
 
@@ -128,6 +128,15 @@ By default, your settings are retained. Enable "Delete data on uninstall" in the
 5. Scheduling, countdown timer settings, and timer boxes style customization.
 
 == Changelog ==
+
+= 1.0.5 =
+
+* A damaged dismissal cookie no longer stops the bar's script.
+* Auto-close runs again after the bar is reopened.
+* Schedules longer than about 25 days now end on time too.
+* An empty bar height means no minimum height.
+* A save that fails to write now shows an error.
+* Uninstall also cleans networks with more than 100 sites.
 
 = 1.0.4 =
 
@@ -184,6 +193,10 @@ By default, your settings are retained. Enable "Delete data on uninstall" in the
 * Added `[mytop_bar]` shortcode and Notification Bar block.
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+
+Cookie, auto-close, schedule, save and uninstall fixes. No setup needed.
 
 = 1.0.4 =
 

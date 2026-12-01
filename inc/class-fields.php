@@ -186,9 +186,7 @@ class Fields {
 	 * @param string $inline       Optional companion HTML.
 	 */
 	public function render_select_field( $id, $name, $label, $value, $description, $options, $inline = '' ) {
-		$wrap_class = $inline ? ' mytop-field--with-sub' : '';
-
-		echo '<div class="' . esc_attr( 'mytop-bar-field' . $wrap_class ) . '">';
+		echo '<div class="mytop-bar-field">';
 		echo '<label class="mytop-bar-field-label" for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
 		echo '<div class="mytop-bar-field-control">';
 

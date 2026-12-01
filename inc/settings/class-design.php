@@ -121,7 +121,7 @@ class Design {
 			$settings['link_hover_color']
 		);
 
-		echo '<div class="mytop-bar-cta-styles' . ( 'link' !== $settings['cta_style'] ? ' is-visible' : '' ) . '">';
+		echo '<div class="mytop-bar-cta-styles">';
 
 		$this->fields->render_color_field(
 			'mytop-btn-bg',
@@ -248,7 +248,7 @@ class Design {
 	public function render_cta_styles_field() {
 		$settings = mytop_bar_get_settings();
 
-		echo '<div class="mytop-bar-cta-styles' . ( 'link' !== $settings['cta_style'] ? ' is-visible' : '' ) . '">';
+		echo '<div class="mytop-bar-cta-styles">';
 
 		$this->fields->render_input_field(
 			'mytop-btn-padding',

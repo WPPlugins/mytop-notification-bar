@@ -51,8 +51,6 @@ class Embed {
 
 		wp_register_style( 'mytop-bar-block-editor', MYTOP_BAR_URL . 'block/editor.css', array(), MYTOP_BAR_VERSION );
 
-		wp_set_script_translations( 'mytop-bar-block-editor', 'mytop-notification-bar', MYTOP_BAR_PATH . 'languages' );
-
 		register_block_type(
 			MYTOP_BAR_PATH . 'block/block.json',
 			array( 'render_callback' => array( $this, 'render_block' ) )
