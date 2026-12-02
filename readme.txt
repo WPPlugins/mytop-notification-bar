@@ -1,23 +1,23 @@
-=== MyTop Notification Bar ===
+=== MyTop Notification Bar – Sticky Bar, Announcement & Countdown Timer ===
 Contributors: jumedeenkhan
 Donate link: https://buymeacoffee.com/jumedeenkhan
 Tags: notification bar, announcement bar, top bar, sticky bar, countdown timer
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-MyTop Bar adds a notification bar at the top of your website for announcements, notices, sticky messages and countdown timers.
+Add a notification bar at the top or bottom to display announcement, promotion, coupon code, news, sticky message, notice and countdown timer.
 
 == Description ==
 
-MyTop Notification Bar is the best WordPress notification bar plugin for announcements, offers, notices and countdown timers at the top of your website.
+MyTop Notification Bar is the best WordPress notification bar plugin to display announcements, promotions, offers, sticky notices and countdown timers at the top or bottom of your website.
 
 Create and customize your notification bar directly from the WordPress dashboard and control where, when, and to whom it appears. No coding is required.
 
-= Key Features =
+= Features =
 
 * **Notification Bar** – Display a notification bar at the top or bottom of your website.
 * **Call to Action** – Add a text link, filled button, or outline button.
@@ -38,7 +38,7 @@ Create and customize your notification bar directly from the WordPress dashboard
 
 = What Can I do with MyTop Bar? =
 
-My Top Notification Bar is ideal for displaying important messages, promoting offers, boosting conversions, and keeping your visitors informed.
+My Top Bar is ideal for displaying important messages, promoting offers, boosting conversions, and keeping your visitors informed.
 
 * Website announcements and important notices.
 * Promotional banners and discount offers.
@@ -129,12 +129,17 @@ By default, your settings are retained. Enable "Delete data on uninstall" in the
 
 == Changelog ==
 
+= 1.0.6 =
+
+* Design tab size fields show px and stay within their limits.
+* Bar height shows an auto hint when the field is left empty.
+* Auto-close starts again when a dismissed bar is reopened from its button.
+
 = 1.0.5 =
 
 * A damaged dismissal cookie no longer stops the bar's script.
 * Auto-close runs again after the bar is reopened.
 * Schedules longer than about 25 days now end on time too.
-* An empty bar height means no minimum height.
 * A save that fails to write now shows an error.
 * Uninstall also cleans networks with more than 100 sites.
 
@@ -193,6 +198,10 @@ By default, your settings are retained. Enable "Delete data on uninstall" in the
 * Added `[mytop_bar]` shortcode and Notification Bar block.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+
+Design tab size fields show px and their limits. Auto-close works after reopening the bar. No settings to update.
 
 = 1.0.5 =
 

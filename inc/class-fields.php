@@ -71,17 +71,20 @@ class Fields {
 	 * @param string $placeholder Optional placeholder.
 	 * @param bool   $disabled    Whether the input is disabled.
 	 * @param string $min         Optional minimum value for the input.
+	 * @param string $max         Optional maximum value for the input.
+	 * @param string $unit        Optional unit shown after the input.
 	 */
-	public function render_input_field( $id, $name, $label, $value, $description, $type = 'text', $class_name = '', $placeholder = '', $disabled = false, $min = '' ) {
+	public function render_input_field( $id, $name, $label, $value, $description, $type = 'text', $class_name = '', $placeholder = '', $disabled = false, $min = '', $max = '', $unit = '' ) {
 		echo '<div class="mytop-bar-field">';
 		echo '<label class="mytop-bar-field-label" for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>';
 		echo '<div class="mytop-bar-field-control">';
 
 		$placeholder_attr = $placeholder ? ' placeholder="' . esc_attr( $placeholder ) . '"' : '';
 		$min_attr         = $min ? ' min="' . esc_attr( $min ) . '"' : '';
+		$max_attr         = $max ? ' max="' . esc_attr( $max ) . '"' : '';
 
 		printf(
-			'<input id="%1$s" type="%2$s" name="%3$s" value="%4$s" class="%5$s"%6$s%7$s%8$s />',
+			'<input id="%1$s" type="%2$s" name="%3$s" value="%4$s" class="%5$s"%6$s%7$s%8$s%9$s />',
 			esc_attr( $id ),
 			esc_attr( $type ),
 			esc_attr( $name ),
@@ -89,8 +92,13 @@ class Fields {
 			esc_attr( $class_name ),
 			$placeholder_attr, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value already passed through esc_attr().
 			$disabled ? ' disabled' : '',
-			$min_attr // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value already passed through esc_attr().
+			$min_attr, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value already passed through esc_attr().
+			$max_attr // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value already passed through esc_attr().
 		);
+
+		if ( $unit ) {
+			echo '<span class="mytop-bar-input-unit">' . esc_html( $unit ) . '</span>';
+		}
 
 		if ( $description ) {
 			echo '<p class="mytop-bar-field-desc">' . esc_html( $description ) . '</p>';

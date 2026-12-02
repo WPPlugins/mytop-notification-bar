@@ -290,7 +290,8 @@
 				replayAnimation();
 				reopen.parentNode.removeChild( reopen );
 
-				// The reopened bar gets a fresh auto-close countdown.
+				// The reopened bar is visible, so it gets a fresh auto-close countdown.
+				barShown = true;
 				maybeStartAutoClose();
 			}
 		);

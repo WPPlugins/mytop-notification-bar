@@ -189,13 +189,18 @@ class Design {
 			$settings['text_font_size'],
 			__( 'Size of your message text in pixels, e.g. 16.', 'mytop-notification-bar' ),
 			'number',
-			'small-text'
+			'small-text',
+			'',
+			false,
+			'1',
+			'72',
+			__( 'px', 'mytop-notification-bar' )
 		);
 
 		$this->fields->render_input_field(
 			'mytop-bar-padding',
 			'mytop_bar_settings[bar_padding]',
-			__( 'Padding', 'mytop-notification-bar' ),
+			__( 'Bar Padding', 'mytop-notification-bar' ),
 			$settings['bar_padding'],
 			__( 'Space around the bar content, e.g. 12px 24px.', 'mytop-notification-bar' ),
 			'text',
@@ -207,9 +212,14 @@ class Design {
 			'mytop_bar_settings[bar_height]',
 			__( 'Bar height', 'mytop-notification-bar' ),
 			$settings['bar_height'],
-			__( 'A minimum height for the bar in pixels, e.g. 60. Leave empty for automatic.', 'mytop-notification-bar' ),
+			__( 'A minimum height for the bar in pixels, e.g. 60.', 'mytop-notification-bar' ),
 			'number',
-			'small-text'
+			'small-text',
+			__( 'auto', 'mytop-notification-bar' ),
+			false,
+			'1',
+			'600',
+			__( 'px', 'mytop-notification-bar' )
 		);
 
 		$this->fields->render_select_field(
@@ -292,7 +302,12 @@ class Design {
 			$settings['cta_btn_font_size'],
 			__( 'Size of the button text in pixels, e.g. 15.', 'mytop-notification-bar' ),
 			'number',
-			'small-text'
+			'small-text',
+			'',
+			false,
+			'1',
+			'72',
+			__( 'px', 'mytop-notification-bar' )
 		);
 
 		$this->fields->render_input_field(
@@ -302,7 +317,12 @@ class Design {
 			$settings['close_button_size'],
 			__( 'Width and height of the close × icon in pixels.', 'mytop-notification-bar' ),
 			'number',
-			'small-text'
+			'small-text',
+			'',
+			false,
+			'1',
+			'96',
+			__( 'px', 'mytop-notification-bar' )
 		);
 
 		echo '</div>';
@@ -335,7 +355,12 @@ class Design {
 			$settings['countdown_font_size'],
 			__( 'Size of the countdown numbers in pixels. Leave empty to match the bar text.', 'mytop-notification-bar' ),
 			'number',
-			'small-text'
+			'small-text',
+			'',
+			false,
+			'1',
+			'72',
+			__( 'px', 'mytop-notification-bar' )
 		);
 
 		echo '<div class="mytop-bar-countdown-unit-fields' . ( 'boxed' === $settings['countdown_style'] ? '' : ' is-disabled' ) . '">';

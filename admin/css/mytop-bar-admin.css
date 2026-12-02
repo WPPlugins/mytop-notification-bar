@@ -497,6 +497,11 @@
 	min-width: 0;
 }
 
+.mytop-bar-input-unit {
+	margin-left: 6px;
+	font-size: 12.5px;
+}
+
 .mytop-bar-field-desc {
 	max-width: 540px;
 	margin: 8px 0 0;
